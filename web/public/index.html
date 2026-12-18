@@ -4,26 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenLaunchPad: Free, Open-Source Launchpad Alternative for Mac</title>
-<meta name="description" content="OpenLaunchPad is a free, open-source Launchpad alternative for Mac with a full-screen app grid, instant search, folders and drag-and-drop arranging. For Apple silicon Macs on macOS 15 or later. No account, no telemetry.">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="description" content="Free, open-source Launchpad alternative for Mac: full-screen app grid, instant search, folders, and drag-and-drop on Apple silicon (macOS 15+). No telemetry.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://openlaunchpad.gloamkit.net/">
 <link rel="alternate" hreflang="en" href="https://openlaunchpad.gloamkit.net/">
 <link rel="alternate" hreflang="zh-Hant" href="https://openlaunchpad.gloamkit.net/zh/">
 <link rel="alternate" hreflang="x-default" href="https://openlaunchpad.gloamkit.net/">
+<link rel="alternate" type="text/plain" href="https://openlaunchpad.gloamkit.net/llms.txt" title="LLM summary">
 <meta name="theme-color" content="#0d0f14">
 <meta name="color-scheme" content="light dark">
 <meta property="og:site_name" content="OpenLaunchPad">
 <meta property="og:title" content="OpenLaunchPad: Free, Open-Source Launchpad Alternative for Mac">
-<meta property="og:description" content="A free, open-source Mac app launcher with a full-screen app grid, instant search, folders and drag-and-drop arranging. macOS 15+, Apple silicon. No account, no telemetry.">
+<meta property="og:description" content="Free, open-source Launchpad alternative for Mac: full-screen app grid, instant search, folders, and drag-and-drop on Apple silicon (macOS 15+). No telemetry.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://openlaunchpad.gloamkit.net/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_TW">
 <meta property="og:image" content="https://openlaunchpad.gloamkit.net/assets/openlaunchpad-preview-20261018.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="2200">
 <meta property="og:image:height" content="1431">
 <meta property="og:image:alt" content="OpenLaunchPad full-screen app grid on macOS">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenLaunchPad: Free, Open-Source Launchpad Alternative for Mac">
+<meta name="twitter:description" content="Free, open-source Launchpad alternative for Mac: full-screen app grid, instant search, folders, and drag-and-drop on Apple silicon (macOS 15+). No telemetry.">
+<meta name="twitter:image" content="https://openlaunchpad.gloamkit.net/assets/openlaunchpad-preview-20261018.png">
+<meta name="twitter:image:alt" content="OpenLaunchPad full-screen app grid on macOS">
 <script>
 (() => {
   'use strict';
@@ -37,7 +43,10 @@
       return null;
     }
   }
-  if (readPreference('olp-lang') === 'zh') {
+  if (
+    readPreference('olp-lang') === 'zh'
+    && !/[?&]lang=en/.test(window.location.search)
+  ) {
     window.location.replace(`/zh/${window.location.hash}`);
     return;
   }
@@ -45,7 +54,7 @@
     || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 })();
 </script>
-<link rel="stylesheet" href="/style.css?v=20261125-launch14">
+<link rel="stylesheet" href="/style.css?v=20261218-seo1">
 <script src="/app.js?v=20261202-style1" defer></script>
 <script src="/launch.js?v=20261202-style1" defer></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -57,22 +66,42 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://openlaunchpad.gloamkit.net/#org",
+      "name": "gloamkit",
+      "url": "https://gloamkit.net/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://openlaunchpad.gloamkit.net/assets/app-icon.png",
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
       "@type": "WebSite",
       "@id": "https://openlaunchpad.gloamkit.net/#website",
       "name": "OpenLaunchPad",
       "url": "https://openlaunchpad.gloamkit.net/",
-      "inLanguage": ["en", "zh-Hant"]
+      "inLanguage": ["en", "zh-Hant"],
+      "publisher": { "@id": "https://openlaunchpad.gloamkit.net/#org" }
     },
     {
       "@type": "WebPage",
       "@id": "https://openlaunchpad.gloamkit.net/#webpage",
       "url": "https://openlaunchpad.gloamkit.net/",
       "name": "OpenLaunchPad: Free, Open-Source Launchpad Alternative for Mac",
-      "description": "OpenLaunchPad is a free, open-source Launchpad alternative for Mac with a full-screen app grid, instant search, folders and drag-and-drop arranging. For Apple silicon Macs on macOS 15 or later. No account, no telemetry.",
+      "description": "Free, open-source Launchpad alternative for Mac: full-screen app grid, instant search, folders, and drag-and-drop on Apple silicon (macOS 15+). No telemetry.",
       "inLanguage": "en",
       "isPartOf": { "@id": "https://openlaunchpad.gloamkit.net/#website" },
       "about": { "@id": "https://openlaunchpad.gloamkit.net/#app" },
-      "primaryImageOfPage": "https://openlaunchpad.gloamkit.net/assets/openlaunchpad-preview-20261018.png"
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://openlaunchpad.gloamkit.net/assets/openlaunchpad-preview-20261018.png",
+        "width": 2200,
+        "height": 1431
+      },
+      "dateModified": "2026-12-18",
+      "workTranslation": { "@id": "https://openlaunchpad.gloamkit.net/zh/#webpage" }
     },
     {
       "@type": "SoftwareApplication",
@@ -81,17 +110,33 @@
       "url": "https://openlaunchpad.gloamkit.net/",
       "description": "OpenLaunchPad is a free, open-source app launcher for Mac. It offers a Launchpad-style full-screen app grid, instant search, folders and drag-and-drop arranging across pages, so you can find and open installed apps visually.",
       "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "macOS 15 or later (Apple silicon)",
+      "applicationSubCategory": "App launcher",
+      "operatingSystem": "macOS 15 or later",
+      "softwareRequirements": "Apple silicon Mac (M1 or newer)",
+      "processorRequirements": "arm64",
       "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "datePublished": "2026-10-19",
+      "dateModified": "2026-12-03",
       "featureList": ["Full-screen app grid", "Instant local search with input method support", "Folders and drag-and-drop arranging", "Paging with trackpad, mouse and keyboard", "Multiple displays, keyboard navigation and Reduce Motion", "No account, no telemetry"],
       "downloadUrl": "https://github.com/LuckyFishOno/OpenLaunchPad/releases/latest/download/OpenLaunchPad.dmg",
+      "installUrl": "https://github.com/LuckyFishOno/OpenLaunchPad/releases/latest/download/OpenLaunchPad.dmg",
       "releaseNotes": "https://github.com/LuckyFishOno/OpenLaunchPad/releases",
       "screenshot": "https://openlaunchpad.gloamkit.net/assets/openlaunchpad-preview-20261018.png",
       "image": "https://openlaunchpad.gloamkit.net/assets/app-icon.png",
       "sameAs": ["https://github.com/LuckyFishOno/OpenLaunchPad"],
       "license": "https://github.com/LuckyFishOno/OpenLaunchPad/blob/main/LICENSE",
-      "author": { "@type": "Person", "name": "luckyfishono", "url": "https://github.com/LuckyFishOno" },
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "url": "https://github.com/LuckyFishOno/OpenLaunchPad/releases/latest" }
+      "author": { "@type": "Person", "name": "LuckyFishOno", "url": "https://github.com/LuckyFishOno" },
+      "publisher": { "@id": "https://openlaunchpad.gloamkit.net/#org" },
+      "offers": {
+        "@type": "Offer",
+        "name": "Free (MIT License)",
+        "description": "Free and open-source macOS app launcher under the MIT license, with no account or telemetry.",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://github.com/LuckyFishOno/OpenLaunchPad/releases/latest"
+      }
     },
     {
       "@type": "FAQPage",
@@ -133,8 +178,8 @@
 <a class="brand" href="/"><img src="/assets/app-icon.png" alt="" width="34" height="34">OpenLaunchPad</a>
 <div class="navlinks"><a href="#demo">Demo</a><a href="#install">Install</a><a href="#faq">FAQ</a><a href="https://github.com/LuckyFishOno/OpenLaunchPad">GitHub</a></div>
 <div class="controls">
-<a class="pill" href="/zh/" hreflang="zh-Hant" lang="zh-Hant" data-lang-switch="zh" aria-label="中文版本"><svg class="icon"><use href="#i-globe"/></svg>中文</a>
-<button class="icon-btn theme-toggle" type="button" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme" aria-label="Switch theme"><svg class="icon moon"><use href="#i-moon"/></svg><svg class="icon sun"><use href="#i-sun"/></svg></button>
+<a class="pill" href="/zh/" hreflang="zh-Hant" lang="zh-Hant" data-lang-switch="zh" aria-label="中文版本"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>中文</a>
+<button class="icon-btn theme-toggle" type="button" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme" aria-label="Switch theme"><svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
 </div>
 </nav>
 </header>
@@ -143,11 +188,11 @@
 <section class="hero" aria-labelledby="hero-title">
 <div class="hero-copy">
 <picture class="hero-icon rise" style="--i:0"><img src="/assets/app-icon-360.png" alt="" width="112" height="112" fetchpriority="high"></picture>
-<a class="badge rise" style="--i:0" href="https://github.com/LuckyFishOno/OpenLaunchPad/releases"><b>Free</b>Open source, MIT license<svg class="icon"><use href="#i-arrow"/></svg></a>
+<a class="badge rise" style="--i:0" href="https://github.com/LuckyFishOno/OpenLaunchPad/releases"><b>Free</b>Open source, MIT license<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 <h1 id="hero-title" class="rise" style="--i:1">The free, <span class="nowrap">open-source</span> <span class="grad">Launchpad alternative</span> for Mac</h1>
 <p class="intro rise" style="--i:2">OpenLaunchPad is a free, open-source app launcher for Mac. It offers a Launchpad-style full-screen app grid, instant search, folders and drag-and-drop arranging across pages, so you can find and open installed apps visually.</p>
-<div class="actions rise" style="--i:3"><a class="button" href="https://github.com/LuckyFishOno/OpenLaunchPad/releases/latest/download/OpenLaunchPad.dmg"><svg class="icon down"><use href="#i-download"/></svg>Download for Mac</a><a class="button secondary" href="https://github.com/LuckyFishOno/OpenLaunchPad"><svg class="icon"><use href="#i-code"/></svg>View source</a></div>
-<ul class="chips rise" style="--i:4" aria-label="Highlights"><li><svg class="icon"><use href="#i-check"/></svg>macOS 15+</li><li><svg class="icon"><use href="#i-check"/></svg>Apple silicon</li><li><svg class="icon"><use href="#i-check"/></svg>MIT license</li><li><svg class="icon"><use href="#i-check"/></svg>No telemetry</li></ul>
+<div class="actions rise" style="--i:3"><a class="button" href="https://github.com/LuckyFishOno/OpenLaunchPad/releases/latest/download/OpenLaunchPad.dmg"><svg class="icon down" aria-hidden="true"><use href="#i-download"/></svg>Download for Mac</a><a class="button secondary" href="https://github.com/LuckyFishOno/OpenLaunchPad"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>View source</a></div>
+<ul class="chips rise" style="--i:4" aria-label="Highlights"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>macOS 15+</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Apple silicon</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>MIT license</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>No telemetry</li></ul>
 </div>
 </section>
 
@@ -155,14 +200,15 @@
 <div class="mac"><div class="mac-screen" data-launchpad role="img" aria-label="Sample app grid with a search field, a folder and page indicators"><noscript><img src="/assets/openlaunchpad-preview-20261018-1200.jpg" srcset="/assets/openlaunchpad-preview-20261018-1200.jpg 1200w, /assets/openlaunchpad-preview-20261018-2200.jpg 2200w" sizes="(max-width: 1240px) 92vw, 1144px" alt="OpenLaunchPad full-screen app grid on macOS with a search field, app folders and page indicators" width="2200" height="1431"></noscript></div></div>
 </section>
 
-<section class="reel" aria-label="Clips from the app">
+<section class="reel" aria-labelledby="clips-title">
+<h2 id="clips-title" class="sr-only">Clips from the app</h2>
 <div class="deck" data-deck><div class="deck-pin">
 <figure class="slab"><figcaption><h3>Search</h3><p>Type a few letters. The grid narrows as you type.</p></figcaption><div class="slab-media"><video controls muted playsinline preload="none" poster="/assets/clip-search-20261125.jpg" width="1440" height="936" aria-label="Search"><source src="/assets/clip-search-20261125.mp4" type="video/mp4"></video></div></figure>
 <figure class="slab"><figcaption><h3>Folders</h3><p>Open a folder in place, then click outside to return.</p></figcaption><div class="slab-media"><video controls muted playsinline preload="none" poster="/assets/clip-folder-20261125.jpg" width="1440" height="936" aria-label="Folders"><source src="/assets/clip-folder-20261125.mp4" type="video/mp4"></video></div></figure>
 <figure class="slab"><figcaption><h3>Arrange</h3><p>Pick up an icon and the others make room.</p></figcaption><div class="slab-media"><video controls muted playsinline preload="none" poster="/assets/clip-drag-20261125.jpg" width="1440" height="936" aria-label="Arrange"><source src="/assets/clip-drag-20261125.mp4" type="video/mp4"></video></div></figure>
 <figure class="slab"><figcaption><h3>Pages</h3><p>Flip through pages with a trackpad, mouse or keyboard.</p></figcaption><div class="slab-media"><video controls muted playsinline preload="none" poster="/assets/clip-pages-20261125.jpg" width="1440" height="936" aria-label="Pages"><source src="/assets/clip-pages-20261125.mp4" type="video/mp4"></video></div></figure>
 <figure class="slab"><figcaption><h3>Update</h3><p>Check for updates from the menu in the search field.</p></figcaption><div class="slab-media"><video controls muted playsinline preload="none" poster="/assets/clip-updates-20261125.jpg" width="1440" height="936" aria-label="Update"><source src="/assets/clip-updates-20261125.mp4" type="video/mp4"></video></div></figure>
-<div class="deck-bar"><div class="deck-rail"></div><button class="icon-btn deck-toggle" type="button" hidden data-pause="Pause clips" data-play="Play clips" aria-label="Pause clips"><svg class="icon" viewBox="0 0 24 24"><path class="pa" d="M9 5v14M15 5v14"/><path class="pl" d="M8 5l11 7-11 7z"/></svg></button></div>
+<div class="deck-bar"><div class="deck-rail"></div><button class="icon-btn deck-toggle" type="button" hidden data-pause="Pause clips" data-play="Play clips" aria-label="Pause clips"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M9 5v14M15 5v14"/><path class="pl" d="M8 5l11 7-11 7z"/></svg></button></div>
 </div></div>
 </section>
 
@@ -191,7 +237,7 @@
 <li class="card" data-reveal style="--d:.08s"><span class="num" aria-hidden="true">2</span>Open the disk image and drag the app into Applications.</li>
 <li class="card" data-reveal style="--d:.16s"><span class="num" aria-hidden="true">3</span>Open OpenLaunchPad from Applications.</li>
 </ol>
-<div class="callout card" data-reveal><svg class="icon"><use href="#i-info"/></svg><div><h3>Updates and bug reports</h3><p><a href="https://github.com/LuckyFishOno/OpenLaunchPad/releases">GitHub Releases</a> lists every version and download. If something goes wrong, open a <a href="https://github.com/LuckyFishOno/OpenLaunchPad/issues">GitHub Issue</a> with your macOS version, Mac model and steps to reproduce.</p></div></div>
+<div class="callout card" data-reveal><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><div><h3>Updates and bug reports</h3><p><a href="https://github.com/LuckyFishOno/OpenLaunchPad/releases">GitHub Releases</a> lists every version and download. If something goes wrong, open a <a href="https://github.com/LuckyFishOno/OpenLaunchPad/issues">GitHub Issue</a> with your macOS version, Mac model and steps to reproduce.</p></div></div>
 </section>
 
 <section id="faq" class="faq" aria-labelledby="faq-title">
@@ -217,13 +263,13 @@
 <span class="eyebrow">Download</span>
 <h2 id="closing-title">Download OpenLaunchPad</h2>
 <p>Free and open source. Runs on Apple silicon Macs with macOS 15 or later.</p>
-<div class="actions"><a class="button" href="https://github.com/LuckyFishOno/OpenLaunchPad/releases/latest/download/OpenLaunchPad.dmg"><svg class="icon down"><use href="#i-download"/></svg>Download for Mac</a><a class="button secondary" href="https://github.com/LuckyFishOno/OpenLaunchPad/releases">Release notes<svg class="icon right"><use href="#i-arrow"/></svg></a></div>
+<div class="actions"><a class="button" href="https://github.com/LuckyFishOno/OpenLaunchPad/releases/latest/download/OpenLaunchPad.dmg"><svg class="icon down" aria-hidden="true"><use href="#i-download"/></svg>Download for Mac</a><a class="button secondary" href="https://github.com/LuckyFishOno/OpenLaunchPad/releases">Release notes<svg class="icon right" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
 </section>
 </main>
 
 <footer>
 <div class="footer-inner">
-<span>© 2026 luckyfishono. All rights reserved.</span>
+<span>© 2026 gloamkit. All rights reserved.</span>
 <div class="footerlinks"><a href="/zh/" hreflang="zh-Hant" lang="zh-Hant" data-lang-switch="zh">繁體中文</a><a href="https://gloamux.gloamkit.net/">Gloamux</a><a href="https://github.com/LuckyFishOno/OpenLaunchPad">GitHub</a></div>
 </div>
 </footer>

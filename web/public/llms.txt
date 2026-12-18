@@ -1,13 +1,75 @@
 # OpenLaunchPad
 
-> OpenLaunchPad is a free, open-source (MIT) Launchpad alternative for Mac: a full-screen app grid with instant local search, folders and drag-and-drop arranging across pages. It requires macOS 15 or later on Apple silicon (M1 or newer). No account, no activation, no telemetry. It is an independent project, not affiliated with Apple.
+> OpenLaunchPad is a free, open-source (MIT) Launchpad alternative for Mac: a full-screen app grid with instant local search, folders, and drag-and-drop arranging across pages. It is an independent project and is not affiliated with or endorsed by Apple.
 
-- Download: https://github.com/LuckyFishOno/OpenLaunchPad/releases/latest/download/OpenLaunchPad.dmg
-- Source code: https://github.com/LuckyFishOno/OpenLaunchPad
-- Built with: Swift, AppKit, Core Animation
+- What it is: Launchpad-style full-screen app launcher for macOS
+- Requirements: macOS 15 or later on an Apple silicon Mac (M1 or newer); Intel Macs are not supported
+- Price & license: Free and open source under the MIT license
+- Privacy: No account, no activation, no analytics, and no telemetry; works offline
+- Built with: Swift, AppKit, and Core Animation
+- Local layout file: `~/Library/Application Support/OpenLaunchPad/Layout/LauncherLayout.json`
+- Monitored app folders: `/Applications`, `/System/Applications`, and `~/Applications` (including subfolders)
 
-## Pages
+## Key Capabilities
 
-- [OpenLaunchPad (English)](https://openlaunchpad.gloamkit.net/): features, installation and FAQ
-- [OpenLaunchPad（繁體中文）](https://openlaunchpad.gloamkit.net/zh/): 功能、安裝與常見問題
-- [Releases](https://github.com/LuckyFishOno/OpenLaunchPad/releases): version history and downloads
+- Adaptive full-screen app grid
+- Instant local search with input method (IME) support
+- Folders and drag-and-drop arranging with persistent local layout
+- Cross-page dragging with edge paging
+- Paging with trackpad, mouse, and keyboard
+- Multi-display and mixed-scale display support
+- Keyboard navigation, accessibility semantics, RTL layout, and Reduce Motion support
+- Automatic detection of newly installed, removed, and updated apps
+- Manual in-app update check via Check for Updates in the search field menu (using Sparkle)
+
+## Installation & First Launch
+
+1. Download the latest `OpenLaunchPad.dmg` from GitHub Releases.
+2. Open the disk image and drag `OpenLaunchPad.app` into `Applications`.
+3. Open OpenLaunchPad from `Applications` (optionally keep it in the Dock).
+
+The downloadable build is ad hoc signed and not yet notarized by Apple. If macOS blocks the first launch, open System Settings › Privacy & Security, confirm the source, and choose Open Anyway. Alternatively, build from source with Xcode.
+
+## Links
+
+- [Website (English)](https://openlaunchpad.gloamkit.net/): overview, live clips, installation, and FAQ
+- [Website (Traditional Chinese)](https://openlaunchpad.gloamkit.net/zh/): 介紹、實機短片、安裝方式與常見問題
+- [Download latest DMG](https://github.com/LuckyFishOno/OpenLaunchPad/releases/latest/download/OpenLaunchPad.dmg)
+- [GitHub Repository](https://github.com/LuckyFishOno/OpenLaunchPad): source code, README, and build instructions
+- [Releases](https://github.com/LuckyFishOno/OpenLaunchPad/releases): release notes and downloads
+- [Issues](https://github.com/LuckyFishOno/OpenLaunchPad/issues): bug reports and feedback
+- [MIT License](https://github.com/LuckyFishOno/OpenLaunchPad/blob/main/LICENSE)
+
+## FAQ
+
+### What is OpenLaunchPad?
+
+OpenLaunchPad is a free, open-source app launcher for Mac. It offers a Launchpad-style full-screen app grid, instant search, folders and drag-and-drop arranging across pages, so you can find and open installed apps visually.
+
+### Can OpenLaunchPad replace Launchpad?
+
+Yes. OpenLaunchPad suits Mac users who want a full-screen app grid with search and folders. It is an independent open-source project. It is not Apple's Launchpad and is not affiliated with or endorsed by Apple.
+
+### Which macOS versions does OpenLaunchPad support?
+
+OpenLaunchPad requires macOS 15 or later on an Apple silicon Mac (M1 or newer). Intel Macs are not supported at this time.
+
+### Is OpenLaunchPad free?
+
+Yes. OpenLaunchPad is released under the MIT license with its source code on GitHub. You can download and use it for free, with no sign-in, activation or subscription.
+
+### How do I create folders and arrange apps in OpenLaunchPad?
+
+Drag one app onto another to create a folder. Drag apps to rearrange them, or drag an app to the left or right edge of the screen to move it to another page. Your arrangement is saved locally on your Mac.
+
+### Does OpenLaunchPad find newly installed apps?
+
+Yes. Open the grid and start typing to search instantly, with input method support. OpenLaunchPad watches /Applications, /System/Applications and your user Applications folder for changes.
+
+### Does OpenLaunchPad need the internet or upload my app list?
+
+Launching, searching and organizing apps do not need an internet connection. OpenLaunchPad requires no account and sends no analytics or telemetry; your layout is stored on your Mac. You only need the internet to download the app or check GitHub for updates.
+
+### How do I install OpenLaunchPad, and what if it won't open the first time?
+
+Download OpenLaunchPad.dmg, open it and drag the app into Applications. You can also keep it in the Dock. The current download is not yet notarized by Apple. If macOS blocks the first launch, go to System Settings → Privacy & Security, confirm the source and choose Open Anyway.
