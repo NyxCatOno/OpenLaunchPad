@@ -28,7 +28,7 @@
 2. Open the disk image and drag `OpenLaunchPad.app` into `Applications`.
 3. Open OpenLaunchPad from `Applications` (optionally keep it in the Dock).
 
-The downloadable build is ad hoc signed and not yet notarized by Apple. If macOS blocks the first launch, open System Settings › Privacy & Security, confirm the source, and choose Open Anyway. Alternatively, build from source with Xcode.
+The app and disk image are signed with Developer ID and notarized by Apple. With the default Gatekeeper settings, no changes to Privacy & Security are needed.
 
 ## Links
 
@@ -70,6 +70,6 @@ Yes. Open the grid and start typing to search instantly, with input method suppo
 
 Launching, searching and organizing apps do not need an internet connection. OpenLaunchPad requires no account and sends no analytics or telemetry; your layout is stored on your Mac. You only need the internet to download the app or check GitHub for updates.
 
-### How do I install OpenLaunchPad, and what if it won't open the first time?
+### How do I install OpenLaunchPad?
 
-Download OpenLaunchPad.dmg, open it and drag the app into Applications. You can also keep it in the Dock. The current download is not yet notarized by Apple. If macOS blocks the first launch, go to System Settings → Privacy & Security, confirm the source and choose Open Anyway.
+Download and open OpenLaunchPad.dmg. Drag the app into Applications and launch it from there. The app and disk image are signed with Developer ID and notarized by Apple. If macOS asks for confirmation on first launch, choose Open.

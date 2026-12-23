@@ -2,10 +2,11 @@
 # Builds and publishes an OpenLaunchPad release. See docs/RELEASING.md.
 #
 #   scripts/release.sh build VERSION BUILD [--skip-tests]
+#   scripts/release.sh notarize VERSION BUILD
+#   scripts/release.sh verify VERSION BUILD
 #   scripts/release.sh publish VERSION BUILD NOTES.md
 #
-# `build` tests, builds, signs, and checks Builds/release/VERSION-BUILD/OpenLaunchPad.dmg. `publish` writes the
-# signed update feed, then creates the tag and the GitHub release with the DMG and the feed.
+# Only publish creates a tag or public release.
 set -eu
 
 repo_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
@@ -16,7 +17,7 @@ account=${OPENLAUNCHPAD_KEY_ACCOUNT:-OpenLaunchPad}
 fail() { printf 'release: %s\n' "$*" >&2; exit 1; }
 step() { printf '\n==> %s\n' "$*"; }
 
-[ $# -ge 3 ] || fail "usage: release.sh build VERSION BUILD [--skip-tests] | release.sh publish VERSION BUILD NOTES.md"
+[ $# -ge 3 ] || fail "usage: release.sh build|notarize|verify|publish VERSION BUILD [--skip-tests|NOTES.md]"
 command=$1 version=$2 build=$3
 shift 3
 printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+(\.[0-9]+)?$' || fail "VERSION must look like 1.2 or 1.2.1, not '$version'"
@@ -33,6 +34,7 @@ dmg="$out_dir/OpenLaunchPad.dmg"
 app="$out_dir/OpenLaunchPad.app"
 agent="$app/Contents/Library/LoginItems/OpenLaunchPadAgent.app"
 cd "$repo_dir"
+. "$repo_dir/scripts/developer-id.sh"
 
 check_tree() {
     [ "$(git rev-parse --abbrev-ref HEAD)" = main ] || fail "check out main first"
@@ -44,6 +46,10 @@ check_tree() {
 }
 
 public_key() { sed -n 's/^ *OPENLAUNCHPAD_UPDATE_KEY: "\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' project.yml; }
+
+build_inputs() {
+    git ls-tree -r HEAD -- Sources Config project.yml OpenLaunchPad.xcodeproj Package.swift
+}
 
 # The EdDSA private key that signs updates must be in this Mac's login Keychain and match SUPublicEDKey.
 check_update_key() {
@@ -58,7 +64,8 @@ check_update_key() {
 }
 
 check_newer_build() {
-    latest=$(gh release list -R "$github_repo" --limit 50 --json name -q '.[].name' 2>/dev/null |
+    releases=$(gh release list -R "$github_repo" --limit 50 --json name -q '.[].name') || fail "cannot check published builds"
+    latest=$(printf '%s\n' "$releases" |
         sed -n 's/.*(build \([0-9][0-9]*\)).*/\1/p' | sort -n | tail -1)
     if [ -n "$latest" ] && [ "$build" -le "$latest" ]; then fail "build $build is not above the published build $latest"; fi
 }
@@ -70,6 +77,7 @@ build)
     check_tree
     check_newer_build
     check_update_key
+    select_identity
     [ ! -e "$out_dir" ] || fail "$out_dir exists; move it away and run again"
 
     if [ $skip_tests = no ]; then
@@ -79,42 +87,26 @@ build)
 
     step "Build OpenLaunchPad $version ($build)"
     mkdir -p "$out_dir/products"
+    build_inputs > "$out_dir/build-inputs.txt"
     xcodebuild -project OpenLaunchPad.xcodeproj -scheme OpenLaunchPad -configuration Release \
-        -derivedDataPath "$derived" -clonedSourcePackagesDirPath "$packages" CONFIGURATION_BUILD_DIR="$out_dir/products" CODE_SIGN_IDENTITY=- \
-        ARCHS=arm64 -quiet build
+        -derivedDataPath "$derived" -clonedSourcePackagesDirPath "$packages" CONFIGURATION_BUILD_DIR="$out_dir/products" CODE_SIGNING_ALLOWED=NO \
+        -destination 'platform=macOS,arch=arm64' ARCHS=arm64 -quiet build
     ditto "$out_dir/products/OpenLaunchPad.app" "$app"
 
-    # Sparkle's nested helpers are signed before the framework, the agent, and the app.
-    sparkle="$agent/Contents/Frameworks/Sparkle.framework"
-    cp "$sparkle_dir/LICENSE" "$app/Contents/Resources/Sparkle-LICENSE.txt"
-    for nested in "$sparkle"/Versions/B/XPCServices/*.xpc "$sparkle/Versions/B/Autoupdate" \
-        "$sparkle/Versions/B/Updater.app" "$sparkle" "$agent" "$app"; do
-        codesign --force --sign - "$nested"
-    done
+    step "Sign and verify OpenLaunchPad.app"
+    sign_app
+    verify_app "$app"
+    printf 'Next: scripts/release.sh notarize %s %s\n' "$version" "$build"
+    ;;
 
-    step "Verify the app"
-    for plist in "$app/Contents/Info.plist" "$agent/Contents/Info.plist"; do
-        [ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$plist")" = "$version" ] || fail "$plist is not $version"
-        [ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$plist")" = "$build" ] || fail "$plist is not build $build"
-    done
-    plist="$app/Contents/Info.plist"
-    [ "$(/usr/libexec/PlistBuddy -c 'Print :SUFeedURL' "$plist")" = "$feed_url" ] || fail "the update feed is not $feed_url"
-    [ "$(/usr/libexec/PlistBuddy -c 'Print :SUPublicEDKey' "$plist")" = "$(public_key)" ] || fail "the app's update key is wrong"
-    [ -f "$sparkle/Versions/B/Sparkle" ] || fail "Sparkle.framework is missing"
-    codesign --verify --deep --strict "$app"
-    for binary in "$app/Contents/MacOS/OpenLaunchPad" "$agent/Contents/MacOS/OpenLaunchPadAgent"; do
-        [ "$(lipo -archs "$binary")" = arm64 ] || fail "$binary is not arm64"
-    done
+notarize)
+    select_identity
+    verify_app "$app"
+    notarize_release
+    ;;
 
-    step "Make and verify OpenLaunchPad.dmg"
-    mkdir -p "$out_dir/dmg"
-    ditto "$app" "$out_dir/dmg/OpenLaunchPad.app"
-    ln -s /Applications "$out_dir/dmg/Applications"
-    hdiutil create -volname OpenLaunchPad -srcfolder "$out_dir/dmg" -fs HFS+ -format UDZO -imagekey zlib-level=9 "$dmg" >/dev/null
-    hdiutil verify "$dmg" >/dev/null
-    (cd "$out_dir" && shasum -a 256 OpenLaunchPad.dmg > OpenLaunchPad.dmg.sha256)
-    printf 'DMG:     %s\nSHA-256: %s\nCommit:  %s\n' "$dmg" \
-        "$(cut -d' ' -f1 "$out_dir/OpenLaunchPad.dmg.sha256")" "$(git rev-parse HEAD)"
+verify)
+    verify_release
     ;;
 
 publish)
@@ -124,8 +116,8 @@ publish)
     check_tree
     check_newer_build
     check_update_key
-    [ -f "$dmg" ] || fail "no $dmg; run 'release.sh build $version $build' first"
-    (cd "$out_dir" && shasum -a 256 -c OpenLaunchPad.dmg.sha256 >/dev/null) || fail "the DMG changed after it was built"
+    build_inputs | cmp -s - "$out_dir/build-inputs.txt" || fail "build inputs changed since signing"
+    verify_release
 
     step "Check that main is on GitHub"
     commit=$(git rev-parse HEAD)

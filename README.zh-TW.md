@@ -4,7 +4,7 @@
 
 **為現代 macOS 打造，快速、原生的 Launchpad 風格應用程式啟動器。**
 
-目前版本：**OpenLaunchPad 1.2.6（build 9）**。
+目前版本：**OpenLaunchPad 1.2.7（build 10）**。
 
 OpenLaunchPad 為 Apple silicon Mac 帶來熟悉的全螢幕應用程式網格，支援即時搜尋、資料夾、拖放整理與流暢翻頁。專案開源，以本機運作為優先，使用 Swift、AppKit 與 Core Animation 開發。
 
@@ -94,19 +94,9 @@ OpenLaunchPad 為 Apple silicon Mac 帶來熟悉的全螢幕應用程式網格�
 
 ## 首次開啟
 
-下載版本採用 ad hoc 簽署，尚未經過 Apple 公證，因此 macOS 可能會在首次開啟時要求你允許執行。這是透過 Mac App Store 以外管道散布的版本可能遇到的情況。
+官方 App 和磁碟映像檔都已使用 Developer ID 簽署，並通過 Apple 公證。首次開啟時，macOS 可能會詢問是否要打開從網路下載的 App。確認檔案來自 [GitHub Releases](https://github.com/LuckyFishOno/OpenLaunchPad/releases/latest) 後，按一下「打開」即可。
 
-如果 macOS 顯示 **無法開啟「OpenLaunchPad」**：
-
-1. 按一下「完成」。
-2. 開啟「系統設定」。
-3. 前往「隱私權與安全性」。
-4. 向下捲動至「安全性」。
-5. 在 OpenLaunchPad 的提示旁按一下「強制打開」。
-6. 若系統要求，完成身分驗證。
-7. 按一下「打開」。
-
-完成這次允許後，OpenLaunchPad 即可正常開啟。你也可以使用 Xcode 從原始碼自行建置，避免下載版本的這項 Gatekeeper 確認步驟。
+在 Gatekeeper 的預設設定下，無須更改「隱私權與安全性」。如果 macOS 無法驗證舊版，請下載最新的磁碟映像檔，替換「應用程式」裡的舊版。
 
 ## 基本操作
 

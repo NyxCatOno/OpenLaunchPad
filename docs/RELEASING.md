@@ -24,22 +24,51 @@ afterwards. If the key is lost, installed copies can no longer update
 themselves. Do not replace the key for any other reason. While the public key is
 empty, the menu command is hidden and `release.sh` refuses to build.
 
+## Developer ID and notarization
+
+Install a **Developer ID Application** certificate with its private key. Run
+`security find-identity -v -p codesigning` to check it. If more than one such
+identity is available, set `OPENLAUNCHPAD_SIGNING_IDENTITY` to its 40-character
+SHA-1 fingerprint. Keep the existing Sparkle key when changing Apple signatures.
+
+Set up Apple's Keychain profile once on the release Mac. Enter the app-specific
+password at the prompt. Keep credentials out of the repository and shell history.
+
+```sh
+xcrun notarytool store-credentials openlaunchpad-notary --team-id TEAM_ID --apple-id APPLE_ID
+xcrun notarytool history -p openlaunchpad-notary
+```
+
+Set `OPENLAUNCHPAD_NOTARY_PROFILE` to use another saved profile. See
+[Apple's notarization workflow](https://developer.apple.com/documentation/security/customizing-the-notarization-workflow)
+and [Sparkle's signing instructions](https://sparkle-project.org/documentation/sandboxing/#code-signing).
+
 ## Steps
 
-The script requires a clean `main`, matching versions in `project.yml`, an unused
-tag, a build number above published releases, `gh` access, and the matching signing
-key. `build` runs `swift test`; graphical/runtime checks remain a separate step.
-Build outputs go to `Builds/release/VERSION-BUILD/`; the script shares one
-`Builds/release/DerivedData` directory between releases.
+Build and publish from clean `main` with GitHub CLI access. Use an unused tag
+and a build number above every published build. Output goes to
+`Builds/release/VERSION-BUILD/`. Replace VERSION and BUILD in the commands below.
 
-1. Raise `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` on both apps in
-   `project.yml`, run `xcodegen generate`, and update `CHANGELOG.md` and both
-   READMEs. The build number rises by one for every release and is never reused.
-2. Commit on `main`, then run `scripts/release.sh build VERSION BUILD`.
-3. Push `main`, and write the notes to `Builds/release/VERSION-BUILD/notes.md`.
-4. Run `scripts/release.sh publish VERSION BUILD Builds/release/VERSION-BUILD/notes.md`.
-5. On a Mac with the previous release, choose **Check for Updates** and confirm
-   that it offers, installs, and reopens the new version.
+1. Raise both apps' versions in `project.yml`, run `xcodegen generate`, update
+   the changelog and both READMEs, then commit.
+2. Run `scripts/release.sh build VERSION BUILD`. It runs the core tests, builds
+   arm64 Release and signs the Sparkle helpers, frameworks, agent and launcher
+   from the inside out with Hardened Runtime and secure timestamps.
+3. Run `scripts/release.sh notarize VERSION BUILD`. This submits the app to Apple
+   in a ZIP, staples the app, then creates, signs, submits and staples the DMG.
+   Only the final verified DMG is hashed. Keep the submission JSON files. Rerun
+   the same command after an interruption to resume with the saved IDs.
+   On rejection, inspect the corresponding log, correct the problem and move
+   the old output directory aside before rebuilding.
+4. Run `scripts/release.sh verify VERSION BUILD` to repeat the checksum, ticket,
+   signature and Gatekeeper checks on the DMG and the app mounted from it.
+   Test first launch from a downloaded copy on a clean Mac when available.
+5. Push `main` and write the release notes to `Builds/release/VERSION-BUILD/notes.md`.
+   Run `scripts/release.sh publish VERSION BUILD Builds/release/VERSION-BUILD/notes.md`.
+   This rechecks build inputs and the DMG before signing the update with Sparkle.
+6. Compare both published assets with the local files. On a Mac with the previous
+   release, choose **Check for Updates** and confirm that it offers, installs,
+   and reopens the new version.
 
 Publishing creates a tag and a public GitHub release. Follow those steps only
 when a release is requested; documentation/build work alone does not publish.

@@ -4,7 +4,7 @@
 
 **A fast, native Launchpad-style app launcher for modern macOS.**
 
-Current release: **OpenLaunchPad 1.2.6 (build 9)**.
+Current release: **OpenLaunchPad 1.2.7 (build 10)**.
 
 OpenLaunchPad gives Apple silicon Macs a familiar full-screen app grid with instant search, folders, drag-and-drop organization, and smooth paging. It is open source, local-first, and built with Swift, AppKit, and Core Animation.
 
@@ -95,19 +95,9 @@ Intel Macs are not currently supported.
 
 ## First launch
 
-The downloadable build is ad hoc signed and is not notarized, so macOS may ask you to approve it the first time. This is expected for a build distributed outside the Mac App Store.
+The official app and disk image are signed with Developer ID and notarized by Apple. On first launch, macOS may ask whether you want to open an app downloaded from the internet. Choose **Open** if you downloaded it from [GitHub Releases](https://github.com/LuckyFishOno/OpenLaunchPad/releases/latest).
 
-If macOS shows **“OpenLaunchPad” Not Opened**:
-
-1. Click **Done**.
-2. Open **System Settings**.
-3. Go to **Privacy & Security**.
-4. Scroll to **Security**.
-5. Click **Open Anyway** for OpenLaunchPad.
-6. Authenticate if macOS asks.
-7. Click **Open**.
-
-After this one-time approval, OpenLaunchPad opens normally. If you would rather avoid this Gatekeeper step, build the app from source with Xcode.
+With the default Gatekeeper settings, you can leave **Privacy & Security** unchanged. If macOS cannot verify an older copy, download the latest disk image and replace the app in Applications.
 
 ## First use
 

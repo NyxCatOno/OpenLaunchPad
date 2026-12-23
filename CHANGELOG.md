@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.2.7 (build 10) — 2026-12-23
+
+### Installation
+
+- OpenLaunchPad and its disk image are now signed with Developer ID and
+  notarized by Apple. With the default Gatekeeper settings, you can open
+  the app without changing Privacy & Security.
+- Both files include a notarization ticket for offline verification. The
+  launcher, background agent and Sparkle helpers use the Hardened Runtime.
+- To update, choose **Check for Updates** in the search field menu or
+  download the new disk image and replace the app in Applications.
+  Your saved layout stays on your Mac.
+
+### 繁體中文
+
+- OpenLaunchPad 與磁碟映像檔都已使用 Developer ID 簽署並通過 Apple 公證。在 Gatekeeper 的預設設定下，首次開啟無須更改「隱私權與安全性」。
+- App 和磁碟映像檔都附有公證票證，方便 macOS 離線驗證。啟動器、背景程式和 Sparkle 更新工具均已啟用 Hardened Runtime。
+- 可從搜尋欄選單選擇 **Check for Updates**，或下載新版本並替換「應用程式」裡的舊版。原有排列會保留在 Mac 上。
+
 ## 1.2.6 (build 9) — 2026-12-03
 
 ### Fixed

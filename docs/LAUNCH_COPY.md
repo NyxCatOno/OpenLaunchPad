@@ -34,7 +34,7 @@ I built OpenLaunchPad, a native macOS app launcher for people who want the famil
 
 It is written in Swift 6 with AppKit and Core Animation using documented macOS APIs. The layout adapts to different displays and scaling modes, supports keyboard navigation and Reduce Motion, and keeps everything local—there are no accounts, telemetry, or required network services.
 
-The current release supports Apple silicon Macs on macOS 15 or later. The downloadable build is not yet notarized, so macOS requires the one-time “Open Anyway” step documented in the README.
+The current release supports Apple silicon Macs on macOS 15 or later. The app and disk image are signed with Developer ID and notarized by Apple.
 
 I would especially appreciate feedback on interaction feel, unusual display configurations, and accessibility.
 
@@ -52,7 +52,7 @@ OpenLaunchPad is a full-screen Mac app launcher with instant search, folders, dr
 
 I built it natively in Swift 6 with AppKit and Core Animation. It uses documented system APIs, stores the layout locally, and has no telemetry, account, activation, or mandatory network connection.
 
-Current requirements: macOS 15 or later and an Apple silicon Mac. The release is not notarized yet, so the README explains the one-time Privacy & Security step required by macOS.
+OpenLaunchPad runs on Apple silicon Macs with macOS 15 or later. Apple has notarized both the app and the disk image.
 
 Screenshot, source, and download: https://github.com/LuckyFishOno/OpenLaunchPad
 
@@ -86,7 +86,7 @@ Download and source: https://github.com/LuckyFishOno/OpenLaunchPad
 
 它提供全螢幕 App 網格、即時搜尋、資料夾、拖放排序、跨頁拖曳，以及順暢的觸控板和鍵盤翻頁。整個介面使用 Swift 6、AppKit 和 Core Animation 原生開發，排列資料只存在本機，不需要帳號，也沒有遙測或強制連線。
 
-目前支援 macOS 15 以上的 Apple silicon Mac。由於下載版尚未經 Apple Developer ID 公證，第一次啟動需要依 README 完成一次「仍要打開」。
+目前支援 macOS 15 以上的 Apple silicon Mac。官方 App 和磁碟映像檔都已使用 Developer ID 簽署，並通過 Apple 公證。
 
 畫面、下載與原始碼：https://github.com/LuckyFishOno/OpenLaunchPad
 

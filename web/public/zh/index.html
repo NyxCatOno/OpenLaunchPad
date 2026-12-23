@@ -93,7 +93,7 @@
         "width": 2200,
         "height": 1431
       },
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-23",
       "translationOfWork": { "@id": "https://openlaunchpad.gloamkit.net/#webpage" }
     },
     {
@@ -110,7 +110,7 @@
       "isAccessibleForFree": true,
       "inLanguage": "en",
       "datePublished": "2026-10-19",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-23",
       "featureList": ["全螢幕 App 網格", "支援輸入法的本機即時搜尋", "資料夾與拖曳排列", "觸控板、滑鼠與鍵盤換頁", "多顯示器、鍵盤導覽與減少動態效果", "無帳號、無遙測"],
       "downloadUrl": "https://github.com/LuckyFishOno/OpenLaunchPad/releases/latest/download/OpenLaunchPad.dmg",
       "installUrl": "https://github.com/LuckyFishOno/OpenLaunchPad/releases/latest/download/OpenLaunchPad.dmg",
@@ -144,7 +144,7 @@
         { "@type": "Question", "name": "如何在 OpenLaunchPad 建立資料夾與排列 App？", "acceptedAnswer": { "@type": "Answer", "text": "將一個 App 拖到另一個 App 上即可建立資料夾。拖曳可以重新排列 App，拖到頁面左側或右側邊緣可以跨頁移動；排列結果會儲存在 Mac 本機。" } },
         { "@type": "Question", "name": "OpenLaunchPad 能搜尋新安裝的 App 嗎？", "acceptedAnswer": { "@type": "Answer", "text": "可以。開啟網格後直接輸入即可即時搜尋，並支援輸入法。OpenLaunchPad 會自動偵測 /Applications、/System/Applications 與使用者 Applications 資料夾中的 App 變化。" } },
         { "@type": "Question", "name": "OpenLaunchPad 需要網路嗎？會上傳 App 清單嗎？", "acceptedAnswer": { "@type": "Answer", "text": "日常啟動、搜尋與整理不需要持續連網。OpenLaunchPad 不要求帳號，也不傳送分析或遙測；排列資料儲存在 Mac 本機。下載 App 或查看 GitHub 更新則需要網路。" } },
-        { "@type": "Question", "name": "如何安裝 OpenLaunchPad？首次打不開怎麼辦？", "acceptedAnswer": { "@type": "Answer", "text": "下載 OpenLaunchPad.dmg，開啟後把 App 拖到「應用程式」，也可以保留在 Dock 方便開啟。目前下載版本尚未經 Apple 公證；首次遭 macOS 阻擋時，可在「系統設定 → 隱私權與安全性」確認來源後選擇「強制打開」。" } }
+        { "@type": "Question", "name": "如何安裝 OpenLaunchPad？", "acceptedAnswer": { "@type": "Answer", "text": "打開 OpenLaunchPad.dmg，將 App 拖進「應用程式」，再從那裡開啟。App 和磁碟映像檔都已使用 Developer ID 簽署並通過 Apple 公證。首次開啟時，如果 macOS 要求確認，請按一下「打開」。" } }
       ]
     }
   ]
@@ -223,12 +223,12 @@
 <section id="install" aria-labelledby="install-title">
 <div class="sectionhead" data-reveal>
 <div><span class="eyebrow">下載與安裝</span><h2 id="install-title">安裝方式</h2></div>
-<p>macOS 15+ · Apple silicon。目前不支援 Intel Mac。</p>
+<p>需要 macOS 15 以上版本與 Apple silicon 晶片，暫不支援 Intel Mac。下載檔已使用 Developer ID 簽署並通過 Apple 公證。</p>
 </div>
 <ol class="steps">
 <li class="card" data-reveal style="--d:0s"><span class="num" aria-hidden="true">1</span>下載最新的 <a href="https://github.com/LuckyFishOno/OpenLaunchPad/releases/latest/download/OpenLaunchPad.dmg">OpenLaunchPad.dmg</a>。</li>
 <li class="card" data-reveal style="--d:.08s"><span class="num" aria-hidden="true">2</span>開啟磁碟映像檔，將 App 拖進「應用程式」。</li>
-<li class="card" data-reveal style="--d:.16s"><span class="num" aria-hidden="true">3</span>從「應用程式」開啟 OpenLaunchPad。</li>
+<li class="card" data-reveal style="--d:.16s"><span class="num" aria-hidden="true">3</span>從「應用程式」開啟 OpenLaunchPad。若 macOS 要求確認，請按一下「打開」。</li>
 </ol>
 <div class="callout card" data-reveal><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><div><h3>在哪裡查看版本更新或回報問題？</h3><p><a href="https://github.com/LuckyFishOno/OpenLaunchPad/releases">GitHub Releases</a> 提供各版本與下載檔案。遇到問題時，請到 <a href="https://github.com/LuckyFishOno/OpenLaunchPad/issues">GitHub Issues</a> 留下 macOS 版本、Mac 型號與重現步驟。</p></div></div>
 </section>
@@ -247,7 +247,7 @@
 <article class="faq-item card" data-reveal><h3>如何在 OpenLaunchPad 建立資料夾與排列 App？</h3><p>將一個 App 拖到另一個 App 上即可建立資料夾。拖曳可以重新排列 App，拖到頁面左側或右側邊緣可以跨頁移動；排列結果會儲存在 Mac 本機。</p></article>
 <article class="faq-item card" data-reveal><h3>OpenLaunchPad 能搜尋新安裝的 App 嗎？</h3><p>可以。開啟網格後直接輸入即可即時搜尋，並支援輸入法。OpenLaunchPad 會自動偵測 /Applications、/System/Applications 與使用者 Applications 資料夾中的 App 變化。</p></article>
 <article class="faq-item card" data-reveal><h3>OpenLaunchPad 需要網路嗎？會上傳 App 清單嗎？</h3><p>日常啟動、搜尋與整理不需要持續連網。OpenLaunchPad 不要求帳號，也不傳送分析或遙測；排列資料儲存在 Mac 本機。下載 App 或查看 GitHub 更新則需要網路。</p></article>
-<article class="faq-item card" data-reveal><h3>如何安裝 OpenLaunchPad？首次打不開怎麼辦？</h3><p>下載 OpenLaunchPad.dmg，開啟後把 App 拖到「應用程式」，也可以保留在 Dock 方便開啟。目前下載版本尚未經 Apple 公證；首次遭 macOS 阻擋時，可在「系統設定 → 隱私權與安全性」確認來源後選擇「強制打開」。</p></article>
+<article class="faq-item card" data-reveal><h3>如何安裝 OpenLaunchPad？</h3><p>打開 OpenLaunchPad.dmg，將 App 拖進「應用程式」，再從那裡開啟。App 和磁碟映像檔都已使用 Developer ID 簽署並通過 Apple 公證。首次開啟時，如果 macOS 要求確認，請按一下「打開」。</p></article>
 </div>
 </section>
 
