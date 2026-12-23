@@ -41,6 +41,14 @@ With the default Gatekeeper settings, no changes to Privacy & Security are neede
 - [Issues](https://github.com/NyxCatOno/OpenLaunchPad/issues): bug reports and feedback
 - [MIT License](https://github.com/NyxCatOno/OpenLaunchPad/blob/main/LICENSE)
 
+## Guides
+
+- [Where did Launchpad go in macOS Tahoe?](https://openlaunchpad.gloamkit.net/macos-tahoe-launchpad/) · [繁體中文](https://openlaunchpad.gloamkit.net/zh/macos-tahoe-launchpad/) — Browse apps in Spotlight or set up a full-screen grid in the Dock.
+- [Spotlight, Raycast or OpenLaunchPad?](https://openlaunchpad.gloamkit.net/launchpad-alternatives/) · [繁體中文](https://openlaunchpad.gloamkit.net/zh/launchpad-alternatives/) — Compare shortcuts, app search and custom folders on Mac.
+- [Installation and troubleshooting](https://openlaunchpad.gloamkit.net/help/) · [繁體中文](https://openlaunchpad.gloamkit.net/zh/help/) — Check compatibility, find missing apps and update safely.
+
+On macOS Tahoe 26, open Spotlight with Command-Space, then press Command-1 to browse apps. OpenLaunchPad provides a separate full-screen grid with custom pages and folders. It does not restore Apple’s original Launchpad layout.
+
 ## FAQ
 
 ### What is OpenLaunchPad?
@@ -49,7 +57,7 @@ OpenLaunchPad is a free, open-source app launcher for Mac. It offers a Launchpad
 
 ### Can OpenLaunchPad replace Launchpad?
 
-Yes. OpenLaunchPad suits Mac users who want a full-screen app grid with search and folders. It is an independent open-source project. It is not Apple's Launchpad and is not affiliated with or endorsed by Apple.
+Yes. On macOS Tahoe 26, Spotlight handles app browsing. OpenLaunchPad gives you a separate full-screen grid with custom pages and folders. It is an independent project unaffiliated with Apple and does not import the original Launchpad layout.
 
 ### Which macOS versions does OpenLaunchPad support?
 

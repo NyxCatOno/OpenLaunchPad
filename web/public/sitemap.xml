@@ -8,10 +8,52 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://openlaunchpad.gloamkit.net/"/>
   </url>
   <url>
+    <loc>https://openlaunchpad.gloamkit.net/macos-tahoe-launchpad/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openlaunchpad.gloamkit.net/macos-tahoe-launchpad/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openlaunchpad.gloamkit.net/zh/macos-tahoe-launchpad/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openlaunchpad.gloamkit.net/macos-tahoe-launchpad/"/>
+  </url>
+  <url>
+    <loc>https://openlaunchpad.gloamkit.net/launchpad-alternatives/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openlaunchpad.gloamkit.net/launchpad-alternatives/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openlaunchpad.gloamkit.net/zh/launchpad-alternatives/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openlaunchpad.gloamkit.net/launchpad-alternatives/"/>
+  </url>
+  <url>
+    <loc>https://openlaunchpad.gloamkit.net/help/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openlaunchpad.gloamkit.net/help/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openlaunchpad.gloamkit.net/zh/help/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openlaunchpad.gloamkit.net/help/"/>
+  </url>
+  <url>
     <loc>https://openlaunchpad.gloamkit.net/zh/</loc>
     <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://openlaunchpad.gloamkit.net/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openlaunchpad.gloamkit.net/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://openlaunchpad.gloamkit.net/"/>
+  </url>
+  <url>
+    <loc>https://openlaunchpad.gloamkit.net/zh/macos-tahoe-launchpad/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openlaunchpad.gloamkit.net/macos-tahoe-launchpad/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openlaunchpad.gloamkit.net/zh/macos-tahoe-launchpad/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openlaunchpad.gloamkit.net/macos-tahoe-launchpad/"/>
+  </url>
+  <url>
+    <loc>https://openlaunchpad.gloamkit.net/zh/launchpad-alternatives/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openlaunchpad.gloamkit.net/launchpad-alternatives/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openlaunchpad.gloamkit.net/zh/launchpad-alternatives/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openlaunchpad.gloamkit.net/launchpad-alternatives/"/>
+  </url>
+  <url>
+    <loc>https://openlaunchpad.gloamkit.net/zh/help/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://openlaunchpad.gloamkit.net/help/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://openlaunchpad.gloamkit.net/zh/help/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openlaunchpad.gloamkit.net/help/"/>
   </url>
 </urlset>

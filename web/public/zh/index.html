@@ -47,7 +47,7 @@
     || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 })();
 </script>
-<link rel="stylesheet" href="/style.css?v=20261218-seo1">
+<link rel="stylesheet" href="/style.css?v=20261223-guides1">
 <script src="/app.js?v=20261202-style1" defer></script>
 <script src="/launch.js?v=20261202-style1" defer></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -61,8 +61,8 @@
     {
       "@type": "Organization",
       "@id": "https://openlaunchpad.gloamkit.net/#org",
-      "name": "gloamkit",
-      "url": "https://gloamkit.net/",
+      "name": "Gloamkit",
+      "url": "https://www.gloamkit.net/",
       "logo": {
         "@type": "ImageObject",
         "url": "https://openlaunchpad.gloamkit.net/assets/app-icon.png",
@@ -138,7 +138,7 @@
       "isPartOf": { "@id": "https://openlaunchpad.gloamkit.net/zh/#webpage" },
       "mainEntity": [
         { "@type": "Question", "name": "OpenLaunchPad 是什麼？", "acceptedAnswer": { "@type": "Answer", "text": "OpenLaunchPad 是免費開源的 Mac App 啟動器，提供 Launchpad 風格的全螢幕 App 網格、即時搜尋、資料夾與跨頁拖曳排列，讓你以視覺方式尋找和開啟已安裝的 App。" } },
-        { "@type": "Question", "name": "OpenLaunchPad 可以當作 Launchpad 替代工具嗎？", "acceptedAnswer": { "@type": "Answer", "text": "可以。OpenLaunchPad 適合想使用全螢幕 App 網格、搜尋與資料夾整理的 Mac 使用者。它是獨立開源專案，不是 Apple 官方 Launchpad，也不與 Apple 隸屬或合作。" } },
+        { "@type": "Question", "name": "OpenLaunchPad 可以當作 Launchpad 替代工具嗎？", "acceptedAnswer": { "@type": "Answer", "text": "可以。macOS Tahoe 26 透過 Spotlight 瀏覽 App。想自己安排全螢幕頁面和資料夾，可以另裝 OpenLaunchPad。這是獨立開源專案，與 Apple 無隸屬關係，也不會自動匯入原本「啟動台」的排列。" } },
         { "@type": "Question", "name": "OpenLaunchPad 支援哪些 macOS 版本？", "acceptedAnswer": { "@type": "Answer", "text": "OpenLaunchPad 需要 macOS 15 或以上版本，以及 Apple silicon（M1 或更新）Mac。目前不支援 Intel Mac。" } },
         { "@type": "Question", "name": "OpenLaunchPad 是免費的嗎？", "acceptedAnswer": { "@type": "Answer", "text": "是。OpenLaunchPad 採用 MIT 授權，原始碼公開於 GitHub，可免費下載與使用，不需要登入、啟用或訂閱。" } },
         { "@type": "Question", "name": "如何在 OpenLaunchPad 建立資料夾與排列 App？", "acceptedAnswer": { "@type": "Answer", "text": "將一個 App 拖到另一個 App 上即可建立資料夾。拖曳可以重新排列 App，拖到頁面左側或右側邊緣可以跨頁移動；排列結果會儲存在 Mac 本機。" } },
@@ -169,7 +169,7 @@
 <header class="site-header">
 <nav class="nav" aria-label="主要導覽">
 <a class="brand" href="/zh/"><img src="/assets/app-icon.png" alt="" width="34" height="34">OpenLaunchPad</a>
-<div class="navlinks"><a href="#demo">示範</a><a href="#install">安裝</a><a href="#faq">常見問題</a><a href="https://github.com/NyxCatOno/OpenLaunchPad">GitHub</a></div>
+<div class="navlinks"><a href="#demo">示範</a><a href="#install">安裝</a><a href="#guides">指南</a><a href="#faq">常見問題</a><a href="https://github.com/NyxCatOno/OpenLaunchPad">GitHub</a></div>
 <div class="controls">
 <a class="pill" href="/" hreflang="en" lang="en" data-lang-switch="en" aria-label="English version"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>EN</a>
 <button class="icon-btn theme-toggle" type="button" data-label-dark="切換為深色模式" data-label-light="切換為淺色模式" aria-label="切換主題"><svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
@@ -233,6 +233,28 @@
 <div class="callout card" data-reveal><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><div><h3>在哪裡查看版本更新或回報問題？</h3><p><a href="https://github.com/NyxCatOno/OpenLaunchPad/releases">GitHub Releases</a> 提供各版本與下載檔案。遇到問題時，請到 <a href="https://github.com/NyxCatOno/OpenLaunchPad/issues">GitHub Issues</a> 留下 macOS 版本、Mac 型號與重現步驟。</p></div></div>
 </section>
 
+<section class="guide-index" id="guides" aria-labelledby="guides-title">
+<div><span class="eyebrow">Mac 使用指南</span>
+<h2 id="guides-title">在 Tahoe 上找回熟悉的操作方式</h2></div>
+<div class="guide-entries">
+<a class="guide-entry" href="/zh/macos-tahoe-launchpad/">
+<svg class="icon guide-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+<span><strong>升級 macOS Tahoe 後，Launchpad 去哪了？</strong><span>用 Spotlight 瀏覽 App，或從 Dock 開啟全螢幕網格。</span></span>
+<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+</a>
+<a class="guide-entry" href="/zh/launchpad-alternatives/">
+<svg class="icon guide-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h17m-5-5 5 5-5 5M21 17H4m5-5-5 5 5 5"/></svg>
+<span><strong>Spotlight、Raycast 還是 OpenLaunchPad？</strong><span>比較快速鍵、App 搜尋與資料夾整理方式。</span></span>
+<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+</a>
+<a class="guide-entry" href="/zh/help/">
+<svg class="icon guide-glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m5 5 4 4m6 6 4 4m-14 0 4-4m6-6 4-4"/></svg>
+<span><strong>安裝與疑難排解</strong><span>確認相容性、找回漏掉的 App，了解如何更新。</span></span>
+<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+</a>
+</div>
+</section>
+
 <section id="faq" class="faq" aria-labelledby="faq-title">
 <div class="sectionhead" data-reveal>
 <span class="eyebrow">常見問題</span>
@@ -241,7 +263,7 @@
 </div>
 <div class="faq-list">
 <article class="faq-item card" data-reveal><h3>OpenLaunchPad 是什麼？</h3><p>OpenLaunchPad 是免費開源的 Mac App 啟動器，提供 Launchpad 風格的全螢幕 App 網格、即時搜尋、資料夾與跨頁拖曳排列，讓你以視覺方式尋找和開啟已安裝的 App。</p></article>
-<article class="faq-item card" data-reveal><h3>OpenLaunchPad 可以當作 Launchpad 替代工具嗎？</h3><p>可以。OpenLaunchPad 適合想使用全螢幕 App 網格、搜尋與資料夾整理的 Mac 使用者。它是獨立開源專案，不是 Apple 官方 Launchpad，也不與 Apple 隸屬或合作。</p></article>
+<article class="faq-item card" data-reveal><h3>OpenLaunchPad 可以當作 Launchpad 替代工具嗎？</h3><p>可以。macOS Tahoe 26 透過 Spotlight 瀏覽 App。想自己安排全螢幕頁面和資料夾，可以另裝 OpenLaunchPad。這是獨立開源專案，與 Apple 無隸屬關係，也不會自動匯入原本「啟動台」的排列。</p></article>
 <article class="faq-item card" data-reveal><h3>OpenLaunchPad 支援哪些 macOS 版本？</h3><p>OpenLaunchPad 需要 macOS 15 或以上版本，以及 Apple silicon（M1 或更新）Mac。目前不支援 Intel Mac。</p></article>
 <article class="faq-item card" data-reveal><h3>OpenLaunchPad 是免費的嗎？</h3><p>是。OpenLaunchPad 採用 MIT 授權，原始碼公開於 GitHub，可免費下載與使用，不需要登入、啟用或訂閱。</p></article>
 <article class="faq-item card" data-reveal><h3>如何在 OpenLaunchPad 建立資料夾與排列 App？</h3><p>將一個 App 拖到另一個 App 上即可建立資料夾。拖曳可以重新排列 App，拖到頁面左側或右側邊緣可以跨頁移動；排列結果會儲存在 Mac 本機。</p></article>
@@ -263,7 +285,7 @@
 <footer>
 <div class="footer-inner">
 <span>© 2026 gloamkit. All rights reserved.</span>
-<div class="footerlinks"><a href="/" hreflang="en" lang="en" data-lang-switch="en">English</a><a href="https://gloamux.gloamkit.net/">Gloamux</a><a href="https://github.com/NyxCatOno/OpenLaunchPad">GitHub</a></div>
+<div class="footerlinks"><a href="/" hreflang="en" lang="en" data-lang-switch="en">English</a><a href="https://www.gloamkit.net/">Gloamkit</a><a href="https://gloamux.gloamkit.net/">Gloamux</a><a href="https://github.com/NyxCatOno/OpenLaunchPad">GitHub</a></div>
 </div>
 </footer>
 </body>

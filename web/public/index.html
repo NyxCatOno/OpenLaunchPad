@@ -54,7 +54,7 @@
     || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 })();
 </script>
-<link rel="stylesheet" href="/style.css?v=20261218-seo1">
+<link rel="stylesheet" href="/style.css?v=20261223-guides1">
 <script src="/app.js?v=20261202-style1" defer></script>
 <script src="/launch.js?v=20261202-style1" defer></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -68,8 +68,8 @@
     {
       "@type": "Organization",
       "@id": "https://openlaunchpad.gloamkit.net/#org",
-      "name": "gloamkit",
-      "url": "https://gloamkit.net/",
+      "name": "Gloamkit",
+      "url": "https://www.gloamkit.net/",
       "logo": {
         "@type": "ImageObject",
         "url": "https://openlaunchpad.gloamkit.net/assets/app-icon.png",
@@ -145,7 +145,7 @@
       "isPartOf": { "@id": "https://openlaunchpad.gloamkit.net/#webpage" },
       "mainEntity": [
         { "@type": "Question", "name": "What is OpenLaunchPad?", "acceptedAnswer": { "@type": "Answer", "text": "OpenLaunchPad is a free, open-source app launcher for Mac. It offers a Launchpad-style full-screen app grid, instant search, folders and drag-and-drop arranging across pages, so you can find and open installed apps visually." } },
-        { "@type": "Question", "name": "Can OpenLaunchPad replace Launchpad?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. OpenLaunchPad suits Mac users who want a full-screen app grid with search and folders. It is an independent open-source project. It is not Apple's Launchpad and is not affiliated with or endorsed by Apple." } },
+        { "@type": "Question", "name": "Can OpenLaunchPad replace Launchpad?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. On macOS Tahoe 26, Spotlight handles app browsing. OpenLaunchPad gives you a separate full-screen grid with custom pages and folders. It is an independent project unaffiliated with Apple and does not import the original Launchpad layout." } },
         { "@type": "Question", "name": "Which macOS versions does OpenLaunchPad support?", "acceptedAnswer": { "@type": "Answer", "text": "OpenLaunchPad requires macOS 15 or later on an Apple silicon Mac (M1 or newer). Intel Macs are not supported at this time." } },
         { "@type": "Question", "name": "Is OpenLaunchPad free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. OpenLaunchPad is released under the MIT license with its source code on GitHub. You can download and use it for free, with no sign-in, activation or subscription." } },
         { "@type": "Question", "name": "How do I create folders and arrange apps in OpenLaunchPad?", "acceptedAnswer": { "@type": "Answer", "text": "Drag one app onto another to create a folder. Drag apps to rearrange them, or drag an app to the left or right edge of the screen to move it to another page. Your arrangement is saved locally on your Mac." } },
@@ -176,7 +176,7 @@
 <header class="site-header">
 <nav class="nav" aria-label="Main">
 <a class="brand" href="/"><img src="/assets/app-icon.png" alt="" width="34" height="34">OpenLaunchPad</a>
-<div class="navlinks"><a href="#demo">Demo</a><a href="#install">Install</a><a href="#faq">FAQ</a><a href="https://github.com/NyxCatOno/OpenLaunchPad">GitHub</a></div>
+<div class="navlinks"><a href="#demo">Demo</a><a href="#install">Install</a><a href="#guides">Guides</a><a href="#faq">FAQ</a><a href="https://github.com/NyxCatOno/OpenLaunchPad">GitHub</a></div>
 <div class="controls">
 <a class="pill" href="/zh/" hreflang="zh-Hant" lang="zh-Hant" data-lang-switch="zh" aria-label="中文版本"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>中文</a>
 <button class="icon-btn theme-toggle" type="button" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme" aria-label="Switch theme"><svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
@@ -240,6 +240,28 @@
 <div class="callout card" data-reveal><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><div><h3>Updates and bug reports</h3><p><a href="https://github.com/NyxCatOno/OpenLaunchPad/releases">GitHub Releases</a> lists every version and download. If something goes wrong, open a <a href="https://github.com/NyxCatOno/OpenLaunchPad/issues">GitHub Issue</a> with your macOS version, Mac model and steps to reproduce.</p></div></div>
 </section>
 
+<section class="guide-index" id="guides" aria-labelledby="guides-title">
+<div><span class="eyebrow">Mac guides</span>
+<h2 id="guides-title">Find your way around Tahoe</h2></div>
+<div class="guide-entries">
+<a class="guide-entry" href="/macos-tahoe-launchpad/">
+<svg class="icon guide-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+<span><strong>Where did Launchpad go in macOS Tahoe?</strong><span>Browse apps in Spotlight or set up a full-screen grid in the Dock.</span></span>
+<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+</a>
+<a class="guide-entry" href="/launchpad-alternatives/">
+<svg class="icon guide-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h17m-5-5 5 5-5 5M21 17H4m5-5-5 5 5 5"/></svg>
+<span><strong>Spotlight, Raycast or OpenLaunchPad?</strong><span>Compare shortcuts, app search and custom folders on Mac.</span></span>
+<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+</a>
+<a class="guide-entry" href="/help/">
+<svg class="icon guide-glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m5 5 4 4m6 6 4 4m-14 0 4-4m6-6 4-4"/></svg>
+<span><strong>Installation and troubleshooting</strong><span>Check compatibility, find missing apps and update safely.</span></span>
+<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+</a>
+</div>
+</section>
+
 <section id="faq" class="faq" aria-labelledby="faq-title">
 <div class="sectionhead" data-reveal>
 <span class="eyebrow">FAQ</span>
@@ -248,7 +270,7 @@
 </div>
 <div class="faq-list">
 <article class="faq-item card" data-reveal><h3>What is OpenLaunchPad?</h3><p>OpenLaunchPad is a free, open-source app launcher for Mac. It offers a Launchpad-style full-screen app grid, instant search, folders and drag-and-drop arranging across pages, so you can find and open installed apps visually.</p></article>
-<article class="faq-item card" data-reveal><h3>Can OpenLaunchPad replace Launchpad?</h3><p>Yes. OpenLaunchPad suits Mac users who want a full-screen app grid with search and folders. It is an independent open-source project. It is not Apple's Launchpad and is not affiliated with or endorsed by Apple.</p></article>
+<article class="faq-item card" data-reveal><h3>Can OpenLaunchPad replace Launchpad?</h3><p>Yes. On macOS Tahoe 26, Spotlight handles app browsing. OpenLaunchPad gives you a separate full-screen grid with custom pages and folders. It is an independent project unaffiliated with Apple and does not import the original Launchpad layout.</p></article>
 <article class="faq-item card" data-reveal><h3>Which macOS versions does OpenLaunchPad support?</h3><p>OpenLaunchPad requires macOS 15 or later on an Apple silicon Mac (M1 or newer). Intel Macs are not supported at this time.</p></article>
 <article class="faq-item card" data-reveal><h3>Is OpenLaunchPad free?</h3><p>Yes. OpenLaunchPad is released under the MIT license with its source code on GitHub. You can download and use it for free, with no sign-in, activation or subscription.</p></article>
 <article class="faq-item card" data-reveal><h3>How do I create folders and arrange apps in OpenLaunchPad?</h3><p>Drag one app onto another to create a folder. Drag apps to rearrange them, or drag an app to the left or right edge of the screen to move it to another page. Your arrangement is saved locally on your Mac.</p></article>
@@ -270,7 +292,7 @@
 <footer>
 <div class="footer-inner">
 <span>© 2026 gloamkit. All rights reserved.</span>
-<div class="footerlinks"><a href="/zh/" hreflang="zh-Hant" lang="zh-Hant" data-lang-switch="zh">繁體中文</a><a href="https://gloamux.gloamkit.net/">Gloamux</a><a href="https://github.com/NyxCatOno/OpenLaunchPad">GitHub</a></div>
+<div class="footerlinks"><a href="/zh/" hreflang="zh-Hant" lang="zh-Hant" data-lang-switch="zh">繁體中文</a><a href="https://www.gloamkit.net/">Gloamkit</a><a href="https://gloamux.gloamkit.net/">Gloamux</a><a href="https://github.com/NyxCatOno/OpenLaunchPad">GitHub</a></div>
 </div>
 </footer>
 </body>

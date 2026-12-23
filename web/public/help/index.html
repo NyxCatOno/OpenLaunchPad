@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenLaunchPad help for Mac | Install, update and troubleshoot</title>
+<meta name="description" content="Check Mac compatibility, install the notarized DMG, find missing apps, check for updates and locate your saved OpenLaunchPad layout.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://openlaunchpad.gloamkit.net/help/">
+<link rel="alternate" hreflang="en" href="https://openlaunchpad.gloamkit.net/help/">
+<link rel="alternate" hreflang="zh-Hant" href="https://openlaunchpad.gloamkit.net/zh/help/">
+<link rel="alternate" hreflang="x-default" href="https://openlaunchpad.gloamkit.net/help/">
+<link rel="alternate" type="text/plain" href="https://openlaunchpad.gloamkit.net/llms.txt" title="LLM summary">
+<meta name="theme-color" content="#0d0f14">
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="OpenLaunchPad">
+<meta property="og:title" content="OpenLaunchPad help for Mac | Install, update and troubleshoot">
+<meta property="og:description" content="Check Mac compatibility, install the notarized DMG, find missing apps, check for updates and locate your saved OpenLaunchPad layout.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://openlaunchpad.gloamkit.net/help/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:image" content="https://openlaunchpad.gloamkit.net/assets/clip-updates-20261125.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="936">
+<meta property="og:image:alt" content="OpenLaunchPad demo · Find Check for Updates in the search field menu.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenLaunchPad help for Mac | Install, update and troubleshoot">
+<meta name="twitter:description" content="Check Mac compatibility, install the notarized DMG, find missing apps, check for updates and locate your saved OpenLaunchPad layout.">
+<meta name="twitter:image" content="https://openlaunchpad.gloamkit.net/assets/clip-updates-20261125.jpg">
+<meta name="twitter:image:alt" content="OpenLaunchPad demo · Find Check for Updates in the search field menu.">
+<script>
+(() => {
+  'use strict';
+
+  const root = document.documentElement;
+  root.classList.add('js');
+  function readPreference(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  }
+  if (
+    readPreference('olp-lang') === 'zh'
+    && !/[?&]lang=en/.test(window.location.search)
+  ) {
+    window.location.replace(`/zh/help/${window.location.hash}`);
+    return;
+  }
+  root.dataset.theme = readPreference('olp-theme')
+    || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+})();
+</script>
+<link rel="stylesheet" href="/style.css?v=20261223-guides1">
+<script src="/app.js?v=20261202-style1" defer></script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://openlaunchpad.gloamkit.net/#org",
+      "name": "Gloamkit",
+      "url": "https://www.gloamkit.net/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://openlaunchpad.gloamkit.net/assets/app-icon.png",
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://openlaunchpad.gloamkit.net/#website",
+      "name": "OpenLaunchPad",
+      "url": "https://openlaunchpad.gloamkit.net/",
+      "inLanguage": [
+        "en",
+        "zh-Hant"
+      ],
+      "publisher": {
+        "@id": "https://openlaunchpad.gloamkit.net/#org"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://openlaunchpad.gloamkit.net/help/#webpage",
+      "url": "https://openlaunchpad.gloamkit.net/help/",
+      "name": "OpenLaunchPad help for Mac | Install, update and troubleshoot",
+      "description": "Check Mac compatibility, install the notarized DMG, find missing apps, check for updates and locate your saved OpenLaunchPad layout.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://openlaunchpad.gloamkit.net/#website"
+      },
+      "mainEntity": {
+        "@id": "https://openlaunchpad.gloamkit.net/help/#article"
+      },
+      "breadcrumb": {
+        "@id": "https://openlaunchpad.gloamkit.net/help/#breadcrumbs"
+      },
+      "workTranslation": {
+        "@id": "https://openlaunchpad.gloamkit.net/zh/help/#webpage"
+      },
+      "dateModified": "2026-12-23"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://openlaunchpad.gloamkit.net/help/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "OpenLaunchPad",
+          "item": "https://openlaunchpad.gloamkit.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "OpenLaunchPad help",
+          "item": "https://openlaunchpad.gloamkit.net/help/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://openlaunchpad.gloamkit.net/help/#article",
+      "mainEntityOfPage": {
+        "@id": "https://openlaunchpad.gloamkit.net/help/#webpage"
+      },
+      "headline": "Install and update OpenLaunchPad",
+      "description": "Check Mac compatibility, install the notarized DMG, find missing apps, check for updates and locate your saved OpenLaunchPad layout.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "author": {
+        "@id": "https://openlaunchpad.gloamkit.net/#org"
+      },
+      "publisher": {
+        "@id": "https://openlaunchpad.gloamkit.net/#org"
+      },
+      "image": "https://openlaunchpad.gloamkit.net/assets/clip-updates-20261125.jpg",
+      "citation": [
+        "https://support.apple.com/en-us/116943",
+        "https://support.apple.com/en-us/102445"
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<div class="backdrop" aria-hidden="true"><i></i></div>
+
+<header class="site-header">
+<nav class="nav" aria-label="Main">
+<a class="brand" href="/"><img src="/assets/app-icon.png" alt="" width="34" height="34">OpenLaunchPad</a>
+<div class="navlinks"><a href="/#demo">Demo</a><a href="/#install">Install</a><a href="/#guides">Guides</a><a href="/#faq">FAQ</a><a href="https://github.com/NyxCatOno/OpenLaunchPad">GitHub</a></div>
+<div class="controls">
+<a class="pill" href="/zh/help/" hreflang="zh-Hant" lang="zh-Hant" data-lang-switch="zh" aria-label="中文版本"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>中文</a>
+<button class="icon-btn theme-toggle" type="button" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme" aria-label="Switch theme"><svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+</div>
+</nav>
+</header>
+
+<main id="main" class="reader">
+<article>
+<header class="guide-intro">
+<div>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">OpenLaunchPad</a><span aria-hidden="true">/</span><span aria-current="page">OpenLaunchPad help</span></nav>
+<h1>Install and update <span class="grad">OpenLaunchPad</span></h1>
+<p>You need macOS 15 or later and an Apple silicon Mac. Download the signed disk image, drag the app into Applications and launch it from there. With default Gatekeeper settings, you can leave Privacy &amp; Security unchanged.</p>
+<small class="byline"><a href="https://www.gloamkit.net/">Gloamkit</a> · <time datetime="2026-12-23">December 23, 2026</time></small>
+</div>
+<figure>
+<video controls muted playsinline preload="none" poster="/assets/clip-updates-20261125.jpg" width="1440" height="936" aria-label="OpenLaunchPad demo · Find Check for Updates in the search field menu."><source src="/assets/clip-updates-20261125.mp4" type="video/mp4"></video>
+<figcaption>OpenLaunchPad demo · Find Check for Updates in the search field menu.</figcaption>
+</figure>
+</header>
+<div class="guide-body">
+<nav class="contents" aria-label="On this page">
+<span class="eyebrow">On this page</span>
+<a href="#install">Check your Mac and install</a>
+<a href="#gatekeeper">If macOS blocks the app</a>
+<a href="#missing">An app is missing from the grid</a>
+<a href="#updates">Update from the search field</a>
+<a href="#layout">Privacy and saved layout</a>
+</nav>
+<div class="prose">
+<section id="install">
+<h2>Check your Mac and install</h2>
+<ol>
+<li>Open the Apple menu and choose <strong>About This Mac</strong>. Look for <a href="https://support.apple.com/en-us/116943">Chip</a> and a name such as Apple M1. If you see an Intel processor, use <a href="/macos-tahoe-launchpad/#spotlight">Spotlight on Tahoe</a> instead.</li>
+<li>Check that your macOS version is 15 or later. <a href="https://github.com/NyxCatOno/OpenLaunchPad/releases/latest/download/OpenLaunchPad.dmg">Download the official DMG</a> from GitHub Releases.</li>
+<li>Open the DMG and drag OpenLaunchPad to Applications. Eject the DMG, then launch the installed copy. If macOS asks you to confirm opening the downloaded app, choose <strong>Open</strong>.</li>
+</ol>
+</section>
+<section id="gatekeeper">
+<h2>If macOS blocks the app</h2>
+<p>The official app and DMG are signed with Developer ID and notarized by Apple. If you see a developer verification warning, check that you opened the latest copy in Applications. Older downloads may have a different signature.</p>
+<p>Download a fresh copy from <a href="https://github.com/NyxCatOno/OpenLaunchPad/releases/latest">the latest release</a>. If macOS reports malware or damage, stop and follow <a href="https://support.apple.com/en-us/102445">Apple’s security guidance</a>. On a managed Mac, ask your administrator about restrictions on apps from outside the App Store.</p>
+</section>
+<section id="missing">
+<h2>An app is missing from the grid</h2>
+<p>Clear the search field first. In Finder, check whether the app is still in Downloads or on a mounted disk image. OpenLaunchPad monitors the following folders and their subfolders.</p>
+<ul class="locations"><li><code>/Applications</code></li><li><code>/System/Applications</code></li><li><code>~/Applications</code></li></ul>
+<p>For a drag-to-install app, copy it into Applications, then search again by name. Check its location before resetting the grid, since a reset replaces your custom arrangement.</p>
+</section>
+<section id="updates">
+<h2>Update from the search field</h2>
+<p>Open the menu in the search field and choose <strong>Check for Updates</strong>. This starts a manual check on GitHub. If the option is missing in an older copy, download the <a href="https://github.com/NyxCatOno/OpenLaunchPad/releases/latest/download/OpenLaunchPad.dmg">current DMG</a> and replace OpenLaunchPad in Applications.</p>
+</section>
+<section id="layout">
+<h2>Privacy and saved layout</h2>
+<p>Searching, opening and organizing apps work offline. OpenLaunchPad requires no account, sends no telemetry and keeps your layout in this file on your Mac.</p>
+<code class="file-path">~/Library/Application Support/OpenLaunchPad/Layout/LauncherLayout.json</code>
+<p>To back up your arrangement, copy this file to a separate folder before resetting. When <a href="https://github.com/NyxCatOno/OpenLaunchPad/issues">reporting a problem</a>, include the macOS version, Mac model and steps to reproduce it. Keep your layout file private because it can reveal which apps you use.</p>
+</section>
+<div class="guide-download">
+<a class="button" href="https://github.com/NyxCatOno/OpenLaunchPad/releases/latest/download/OpenLaunchPad.dmg"><svg class="icon down" aria-hidden="true"><use href="#i-download"/></svg>Download OpenLaunchPad</a>
+<span>macOS 15+ · Apple silicon</span>
+</div>
+</div>
+</div>
+</article>
+<section class="guide-index" aria-labelledby="more">
+<h2 id="more">More guides</h2>
+<div class="guide-entries">
+<a class="guide-entry" href="/macos-tahoe-launchpad/">
+<svg class="icon guide-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+<span><strong>Where did Launchpad go in macOS Tahoe?</strong><span>Browse apps in Spotlight or set up a full-screen grid in the Dock.</span></span>
+<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+</a>
+<a class="guide-entry" href="/launchpad-alternatives/">
+<svg class="icon guide-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h17m-5-5 5 5-5 5M21 17H4m5-5-5 5 5 5"/></svg>
+<span><strong>Spotlight, Raycast or OpenLaunchPad?</strong><span>Compare shortcuts, app search and custom folders on Mac.</span></span>
+<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+</a>
+</div>
+</section>
+</main>
+<footer>
+<div class="footer-inner">
+<span>© 2026 gloamkit. All rights reserved.</span>
+<div class="footerlinks"><a href="/zh/help/" hreflang="zh-Hant" lang="zh-Hant" data-lang-switch="zh">繁體中文</a><a href="https://www.gloamkit.net/">Gloamkit</a><a href="https://gloamux.gloamkit.net/">Gloamux</a><a href="https://github.com/NyxCatOno/OpenLaunchPad">GitHub</a></div>
+</div>
+</footer>
+</body>
+</html>

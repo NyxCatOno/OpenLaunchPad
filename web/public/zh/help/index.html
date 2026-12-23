@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenLaunchPad 使用說明｜Mac 安裝、更新與疑難排解</title>
+<meta name="description" content="確認 Mac 是否支援 OpenLaunchPad，安裝已通過 Apple 公證的 DMG，排查無法開啟或找不到 App 的問題，並了解更新方式與本機排列檔位置。">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://openlaunchpad.gloamkit.net/zh/help/">
+<link rel="alternate" hreflang="en" href="https://openlaunchpad.gloamkit.net/help/">
+<link rel="alternate" hreflang="zh-Hant" href="https://openlaunchpad.gloamkit.net/zh/help/">
+<link rel="alternate" hreflang="x-default" href="https://openlaunchpad.gloamkit.net/help/">
+<link rel="alternate" type="text/plain" href="https://openlaunchpad.gloamkit.net/llms.txt" title="LLM summary">
+<meta name="theme-color" content="#0d0f14">
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="OpenLaunchPad">
+<meta property="og:title" content="OpenLaunchPad 使用說明｜Mac 安裝、更新與疑難排解">
+<meta property="og:description" content="確認 Mac 是否支援 OpenLaunchPad，安裝已通過 Apple 公證的 DMG，排查無法開啟或找不到 App 的問題，並了解更新方式與本機排列檔位置。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://openlaunchpad.gloamkit.net/zh/help/">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://openlaunchpad.gloamkit.net/assets/clip-updates-20261125.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="936">
+<meta property="og:image:alt" content="OpenLaunchPad 示範 · 從搜尋欄的選單找到 Check for Updates。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenLaunchPad 使用說明｜Mac 安裝、更新與疑難排解">
+<meta name="twitter:description" content="確認 Mac 是否支援 OpenLaunchPad，安裝已通過 Apple 公證的 DMG，排查無法開啟或找不到 App 的問題，並了解更新方式與本機排列檔位置。">
+<meta name="twitter:image" content="https://openlaunchpad.gloamkit.net/assets/clip-updates-20261125.jpg">
+<meta name="twitter:image:alt" content="OpenLaunchPad 示範 · 從搜尋欄的選單找到 Check for Updates。">
+<script>
+(() => {
+  'use strict';
+
+  const root = document.documentElement;
+  root.classList.add('js');
+  function readPreference(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  }
+  root.dataset.theme = readPreference('olp-theme')
+    || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+})();
+</script>
+<link rel="stylesheet" href="/style.css?v=20261223-guides1">
+<script src="/app.js?v=20261202-style1" defer></script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://openlaunchpad.gloamkit.net/#org",
+      "name": "Gloamkit",
+      "url": "https://www.gloamkit.net/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://openlaunchpad.gloamkit.net/assets/app-icon.png",
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://openlaunchpad.gloamkit.net/#website",
+      "name": "OpenLaunchPad",
+      "url": "https://openlaunchpad.gloamkit.net/",
+      "inLanguage": [
+        "en",
+        "zh-Hant"
+      ],
+      "publisher": {
+        "@id": "https://openlaunchpad.gloamkit.net/#org"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://openlaunchpad.gloamkit.net/zh/help/#webpage",
+      "url": "https://openlaunchpad.gloamkit.net/zh/help/",
+      "name": "OpenLaunchPad 使用說明｜Mac 安裝、更新與疑難排解",
+      "description": "確認 Mac 是否支援 OpenLaunchPad，安裝已通過 Apple 公證的 DMG，排查無法開啟或找不到 App 的問題，並了解更新方式與本機排列檔位置。",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://openlaunchpad.gloamkit.net/#website"
+      },
+      "mainEntity": {
+        "@id": "https://openlaunchpad.gloamkit.net/zh/help/#article"
+      },
+      "breadcrumb": {
+        "@id": "https://openlaunchpad.gloamkit.net/zh/help/#breadcrumbs"
+      },
+      "translationOfWork": {
+        "@id": "https://openlaunchpad.gloamkit.net/help/#webpage"
+      },
+      "dateModified": "2026-12-23"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://openlaunchpad.gloamkit.net/zh/help/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "OpenLaunchPad",
+          "item": "https://openlaunchpad.gloamkit.net/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "OpenLaunchPad 使用說明",
+          "item": "https://openlaunchpad.gloamkit.net/zh/help/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://openlaunchpad.gloamkit.net/zh/help/#article",
+      "mainEntityOfPage": {
+        "@id": "https://openlaunchpad.gloamkit.net/zh/help/#webpage"
+      },
+      "headline": "安裝與更新 OpenLaunchPad",
+      "description": "確認 Mac 是否支援 OpenLaunchPad，安裝已通過 Apple 公證的 DMG，排查無法開啟或找不到 App 的問題，並了解更新方式與本機排列檔位置。",
+      "inLanguage": "zh-Hant",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "author": {
+        "@id": "https://openlaunchpad.gloamkit.net/#org"
+      },
+      "publisher": {
+        "@id": "https://openlaunchpad.gloamkit.net/#org"
+      },
+      "image": "https://openlaunchpad.gloamkit.net/assets/clip-updates-20261125.jpg",
+      "citation": [
+        "https://support.apple.com/zh-tw/116943",
+        "https://support.apple.com/zh-tw/102445"
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></symbol>
+</svg>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="backdrop" aria-hidden="true"><i></i></div>
+
+<header class="site-header">
+<nav class="nav" aria-label="主要導覽">
+<a class="brand" href="/zh/"><img src="/assets/app-icon.png" alt="" width="34" height="34">OpenLaunchPad</a>
+<div class="navlinks"><a href="/zh/#demo">示範</a><a href="/zh/#install">安裝</a><a href="/zh/#guides">指南</a><a href="/zh/#faq">常見問題</a><a href="https://github.com/NyxCatOno/OpenLaunchPad">GitHub</a></div>
+<div class="controls">
+<a class="pill" href="/help/" hreflang="en" lang="en" data-lang-switch="en" aria-label="English version"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>EN</a>
+<button class="icon-btn theme-toggle" type="button" data-label-dark="切換為深色模式" data-label-light="切換為淺色模式" aria-label="切換主題"><svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+</div>
+</nav>
+</header>
+
+<main id="main" class="reader">
+<article>
+<header class="guide-intro">
+<div>
+<nav class="crumbs" aria-label="目前位置"><a href="/zh/">OpenLaunchPad</a><span aria-hidden="true">/</span><span aria-current="page">OpenLaunchPad 使用說明</span></nav>
+<h1><span class="nowrap">安裝與更新</span> <span class="grad">OpenLaunchPad</span></h1>
+<p>請先確認 Mac 搭載 Apple 晶片，並執行 macOS 15 或更新版本。下載磁碟映像檔，把 App 拖到「應用程式」後再開啟。使用 Gatekeeper 預設設定時，無須更改「隱私權與安全性」。</p>
+<small class="byline"><a href="https://www.gloamkit.net/">Gloamkit</a> · <time datetime="2026-12-23">2026 年 12 月 23 日</time></small>
+</div>
+<figure>
+<video controls muted playsinline preload="none" poster="/assets/clip-updates-20261125.jpg" width="1440" height="936" aria-label="OpenLaunchPad 示範 · 從搜尋欄的選單找到 Check for Updates。"><source src="/assets/clip-updates-20261125.mp4" type="video/mp4"></video>
+<figcaption>OpenLaunchPad 示範 · 從搜尋欄的選單找到 Check for Updates。</figcaption>
+</figure>
+</header>
+<div class="guide-body">
+<nav class="contents" aria-label="本頁目錄">
+<span class="eyebrow">本頁目錄</span>
+<a href="#install">確認機型並安裝</a>
+<a href="#gatekeeper">macOS 無法驗證 App</a>
+<a href="#missing">網格裡找不到某個 App</a>
+<a href="#updates">從搜尋欄檢查更新</a>
+<a href="#layout">隱私與排列檔案</a>
+</nav>
+<div class="prose">
+<section id="install">
+<h2>確認機型並安裝</h2>
+<ol>
+<li>打開「蘋果」選單，選擇「關於這台 Mac」。查看<a href="https://support.apple.com/zh-tw/116943">「晶片」欄位</a>是否顯示 Apple M1 等名稱。若是 Intel 處理器，可改用 <a href="/zh/macos-tahoe-launchpad/#spotlight">Tahoe 的 Spotlight</a>。</li>
+<li>確認 macOS 是 15 或更新版本，再從 GitHub Releases <a href="https://github.com/NyxCatOno/OpenLaunchPad/releases/latest/download/OpenLaunchPad.dmg">下載官方 DMG</a>。</li>
+<li>打開 DMG，把 OpenLaunchPad 拖到「應用程式」。退出磁碟映像檔，再開啟安裝好的 App。若 macOS 詢問是否確定要開啟下載的 App，按一下「打開」。</li>
+</ol>
+</section>
+<section id="gatekeeper">
+<h2>macOS 無法驗證 App</h2>
+<p>官方 App 和 DMG 都已使用 Developer ID 簽署並通過 Apple 公證。如果看到無法驗證開發者的警告，先確認開啟的是「應用程式」內的最新版。舊的下載檔可能使用不同的簽署方式。</p>
+<p>請從<a href="https://github.com/NyxCatOno/OpenLaunchPad/releases/latest">最新發佈頁</a>重新下載。若 macOS 顯示檔案已損毀或含有惡意軟體，請停止開啟，並參考 <a href="https://support.apple.com/zh-tw/102445">Apple 的安全說明</a>。若使用公司或學校管理的 Mac，請向管理員確認能否安裝 App Store 以外的 App。</p>
+</section>
+<section id="missing">
+<h2>網格裡找不到某個 App</h2>
+<p>先清空搜尋欄，再到 Finder 查看 App 是否還留在「下載項目」或磁碟映像檔中。OpenLaunchPad 會偵測以下位置和其中的子資料夾。</p>
+<ul class="locations"><li><code>/Applications</code></li><li><code>/System/Applications</code></li><li><code>~/Applications</code></li></ul>
+<p>如果 App 支援拖曳安裝，請先將它複製到「應用程式」，再依名稱搜尋。重置會換掉你自訂的排列，建議先確認 App 的位置。</p>
+</section>
+<section id="updates">
+<h2>從搜尋欄檢查更新</h2>
+<p>打開搜尋欄的選單，選擇 <strong>Check for Updates</strong>，App 才會連線到 GitHub 查詢更新。如果舊版沒有這個選項，可以下載<a href="https://github.com/NyxCatOno/OpenLaunchPad/releases/latest/download/OpenLaunchPad.dmg">最新 DMG</a>，替換「應用程式」裡的 OpenLaunchPad。</p>
+</section>
+<section id="layout">
+<h2>隱私與排列檔案</h2>
+<p>搜尋、開啟和整理 App 都可離線使用。OpenLaunchPad 無須登入，也不傳送遙測資料。排列儲存在 Mac 上的這個檔案中。</p>
+<code class="file-path">~/Library/Application Support/OpenLaunchPad/Layout/LauncherLayout.json</code>
+<p>想保留目前的排列，可以在重置前將這個檔案複製到其他資料夾。<a href="https://github.com/NyxCatOno/OpenLaunchPad/issues">回報問題</a>時，請附上 macOS 版本、Mac 型號和重現步驟。排列檔可能透露你使用的 App，請避免公開上傳。</p>
+</section>
+<div class="guide-download">
+<a class="button" href="https://github.com/NyxCatOno/OpenLaunchPad/releases/latest/download/OpenLaunchPad.dmg"><svg class="icon down" aria-hidden="true"><use href="#i-download"/></svg>下載 OpenLaunchPad</a>
+<span>macOS 15+ · Apple silicon</span>
+</div>
+</div>
+</div>
+</article>
+<section class="guide-index" aria-labelledby="more">
+<h2 id="more">延伸閱讀</h2>
+<div class="guide-entries">
+<a class="guide-entry" href="/zh/macos-tahoe-launchpad/">
+<svg class="icon guide-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+<span><strong>升級 macOS Tahoe 後，Launchpad 去哪了？</strong><span>用 Spotlight 瀏覽 App，或從 Dock 開啟全螢幕網格。</span></span>
+<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+</a>
+<a class="guide-entry" href="/zh/launchpad-alternatives/">
+<svg class="icon guide-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h17m-5-5 5 5-5 5M21 17H4m5-5-5 5 5 5"/></svg>
+<span><strong>Spotlight、Raycast 還是 OpenLaunchPad？</strong><span>比較快速鍵、App 搜尋與資料夾整理方式。</span></span>
+<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+</a>
+</div>
+</section>
+</main>
+<footer>
+<div class="footer-inner">
+<span>© 2026 gloamkit. All rights reserved.</span>
+<div class="footerlinks"><a href="/help/" hreflang="en" lang="en" data-lang-switch="en">English</a><a href="https://www.gloamkit.net/">Gloamkit</a><a href="https://gloamux.gloamkit.net/">Gloamux</a><a href="https://github.com/NyxCatOno/OpenLaunchPad">GitHub</a></div>
+</div>
+</footer>
+</body>
+</html>
