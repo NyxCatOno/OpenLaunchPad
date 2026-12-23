@@ -121,7 +121,7 @@ targets:
         # updates from this feed and accept only downloads signed with the
         # private half of this key (docs/RELEASING.md).
         INFOPLIST_FILE: Config/OpenLaunchPad-Info.plist
-        OPENLAUNCHPAD_FEED_URL: https://github.com/LuckyFishOno/OpenLaunchPad/releases/latest/download/appcast.xml
+        OPENLAUNCHPAD_FEED_URL: https://github.com/NyxCatOno/OpenLaunchPad/releases/latest/download/appcast.xml
         OPENLAUNCHPAD_UPDATE_KEY: "V7ZKmhKGahfyCdqHRsoyJHMCzGgb1VwBLqS1p+buoj8="
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities

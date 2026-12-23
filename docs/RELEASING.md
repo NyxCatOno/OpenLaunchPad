@@ -74,7 +74,7 @@ Publishing creates a tag and a public GitHub release. Follow those steps only
 when a release is requested; documentation/build work alone does not publish.
 
 If `publish` stops on a GitHub server error, check the releases including drafts
-(`gh api repos/LuckyFishOno/OpenLaunchPad/releases`) before running it again. A
+(`gh api repos/NyxCatOno/OpenLaunchPad/releases`) before running it again. A
 second run creates another release. If an unpublished draft was left, upload the
 missing files to it with `gh release upload`, compare their digests with the
 local files, and publish it with `gh release edit TAG --draft=false --latest`.

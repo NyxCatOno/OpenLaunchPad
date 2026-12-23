@@ -9,7 +9,7 @@
 OpenLaunchPad 為 Apple silicon Mac 帶來熟悉的全螢幕應用程式網格，支援即時搜尋、資料夾、拖放整理與流暢翻頁。專案開源，以本機運作為優先，使用 Swift、AppKit 與 Core Animation 開發。
 
 <p align="center">
-  <a href="https://github.com/LuckyFishOno/OpenLaunchPad/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/LuckyFishOno/OpenLaunchPad?display_name=tag&sort=semver"></a>
+  <a href="https://github.com/NyxCatOno/OpenLaunchPad/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/NyxCatOno/OpenLaunchPad?display_name=tag&sort=semver"></a>
   <img alt="macOS 15 以上" src="https://img.shields.io/badge/macOS-15%2B-black?logo=apple&logoColor=white">
   <img alt="Apple silicon M1 以上" src="https://img.shields.io/badge/Apple%20silicon-M1%2B-black?logo=apple&logoColor=white">
   <img alt="Swift 6" src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white">
@@ -21,7 +21,7 @@ OpenLaunchPad 為 Apple silicon Mac 帶來熟悉的全螢幕應用程式網格�
 </p>
 
 <p align="center">
-  <a href="https://github.com/LuckyFishOno/OpenLaunchPad/releases/latest/download/OpenLaunchPad.dmg"><strong>下載 OpenLaunchPad</strong></a>
+  <a href="https://github.com/NyxCatOno/OpenLaunchPad/releases/latest/download/OpenLaunchPad.dmg"><strong>下載 OpenLaunchPad</strong></a>
   ·
   <a href="#安裝">安裝</a>
   ·
@@ -29,7 +29,7 @@ OpenLaunchPad 為 Apple silicon Mac 帶來熟悉的全螢幕應用程式網格�
   ·
   <a href="#從原始碼建置">從原始碼建置</a>
   ·
-  <a href="https://github.com/LuckyFishOno/OpenLaunchPad/issues">回報問題</a>
+  <a href="https://github.com/NyxCatOno/OpenLaunchPad/issues">回報問題</a>
 </p>
 
 ## 操作示範
@@ -86,7 +86,7 @@ OpenLaunchPad 為 Apple silicon Mac 帶來熟悉的全螢幕應用程式網格�
 
 ## 安裝
 
-1. 下載最新的 [`OpenLaunchPad.dmg`](https://github.com/LuckyFishOno/OpenLaunchPad/releases/latest/download/OpenLaunchPad.dmg)。
+1. 下載最新的 [`OpenLaunchPad.dmg`](https://github.com/NyxCatOno/OpenLaunchPad/releases/latest/download/OpenLaunchPad.dmg)。
 2. 開啟磁碟映像檔。
 3. 將 **OpenLaunchPad.app** 拖曳至 **Applications（應用程式）**。
 4. 從「應用程式」開啟 **OpenLaunchPad**。
@@ -94,7 +94,7 @@ OpenLaunchPad 為 Apple silicon Mac 帶來熟悉的全螢幕應用程式網格�
 
 ## 首次開啟
 
-官方 App 和磁碟映像檔都已使用 Developer ID 簽署，並通過 Apple 公證。首次開啟時，macOS 可能會詢問是否要打開從網路下載的 App。確認檔案來自 [GitHub Releases](https://github.com/LuckyFishOno/OpenLaunchPad/releases/latest) 後，按一下「打開」即可。
+官方 App 和磁碟映像檔都已使用 Developer ID 簽署，並通過 Apple 公證。首次開啟時，macOS 可能會詢問是否要打開從網路下載的 App。確認檔案來自 [GitHub Releases](https://github.com/NyxCatOno/OpenLaunchPad/releases/latest) 後，按一下「打開」即可。
 
 在 Gatekeeper 的預設設定下，無須更改「隱私權與安全性」。如果 macOS 無法驗證舊版，請下載最新的磁碟映像檔，替換「應用程式」裡的舊版。
 
@@ -121,7 +121,7 @@ OpenLaunchPad 開啟後會顯示全螢幕應用程式網格。安裝至 `/Applic
 ### 建置
 
 ```bash
-git clone https://github.com/LuckyFishOno/OpenLaunchPad.git
+git clone https://github.com/NyxCatOno/OpenLaunchPad.git
 cd OpenLaunchPad
 
 xcodebuild \

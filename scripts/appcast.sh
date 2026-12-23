@@ -30,7 +30,7 @@ cat <<XML
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
 <channel>
 <title>OpenLaunchPad</title>
-<link>https://github.com/LuckyFishOno/OpenLaunchPad</link>
+<link>https://github.com/NyxCatOno/OpenLaunchPad</link>
 <language>en</language>
 <item>
 <title>OpenLaunchPad $version (build $build)</title>
@@ -39,7 +39,7 @@ cat <<XML
 <sparkle:shortVersionString>$version</sparkle:shortVersionString>
 <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
 <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-<sparkle:fullReleaseNotesLink>https://github.com/LuckyFishOno/OpenLaunchPad/releases</sparkle:fullReleaseNotesLink>
+<sparkle:fullReleaseNotesLink>https://github.com/NyxCatOno/OpenLaunchPad/releases</sparkle:fullReleaseNotesLink>
 <description><![CDATA[
 $(cat "$notes")
 ]]></description>

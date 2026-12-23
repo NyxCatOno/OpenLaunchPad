@@ -38,7 +38,7 @@ The current release supports Apple silicon Macs on macOS 15 or later. The app an
 
 I would especially appreciate feedback on interaction feel, unusual display configurations, and accessibility.
 
-Source and download: https://github.com/LuckyFishOno/OpenLaunchPad
+Source and download: https://github.com/NyxCatOno/OpenLaunchPad
 
 ## Reddit r/macapps
 
@@ -54,7 +54,7 @@ I built it natively in Swift 6 with AppKit and Core Animation. It uses documente
 
 OpenLaunchPad runs on Apple silicon Macs with macOS 15 or later. Apple has notarized both the app and the disk image.
 
-Screenshot, source, and download: https://github.com/LuckyFishOno/OpenLaunchPad
+Screenshot, source, and download: https://github.com/NyxCatOno/OpenLaunchPad
 
 Feedback is very welcome, particularly from anyone using multiple displays or non-default scaling.
 
@@ -78,7 +78,7 @@ OpenLaunchPad is now open source: a fast, native Launchpad replacement for macOS
 
 Built with Swift, AppKit, and Core Animation. No telemetry, no account, and no mandatory network connection.
 
-Download and source: https://github.com/LuckyFishOno/OpenLaunchPad
+Download and source: https://github.com/NyxCatOno/OpenLaunchPad
 
 ## 中文社群
 
@@ -88,6 +88,6 @@ Download and source: https://github.com/LuckyFishOno/OpenLaunchPad
 
 目前支援 macOS 15 以上的 Apple silicon Mac。官方 App 和磁碟映像檔都已使用 Developer ID 簽署，並通過 Apple 公證。
 
-畫面、下載與原始碼：https://github.com/LuckyFishOno/OpenLaunchPad
+畫面、下載與原始碼：https://github.com/NyxCatOno/OpenLaunchPad
 
 很歡迎大家回報操作手感、多螢幕或特殊縮放比例下的使用經驗。

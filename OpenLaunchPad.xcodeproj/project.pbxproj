@@ -1554,7 +1554,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.2.7;
-				OPENLAUNCHPAD_FEED_URL = "https://github.com/LuckyFishOno/OpenLaunchPad/releases/latest/download/appcast.xml";
+				OPENLAUNCHPAD_FEED_URL = "https://github.com/NyxCatOno/OpenLaunchPad/releases/latest/download/appcast.xml";
 				OPENLAUNCHPAD_UPDATE_KEY = "V7ZKmhKGahfyCdqHRsoyJHMCzGgb1VwBLqS1p+buoj8=";
 				PRODUCT_BUNDLE_IDENTIFIER = org.openlaunchpad.OpenLaunchPad;
 				PRODUCT_NAME = OpenLaunchPad;
@@ -1603,7 +1603,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.2.7;
-				OPENLAUNCHPAD_FEED_URL = "https://github.com/LuckyFishOno/OpenLaunchPad/releases/latest/download/appcast.xml";
+				OPENLAUNCHPAD_FEED_URL = "https://github.com/NyxCatOno/OpenLaunchPad/releases/latest/download/appcast.xml";
 				OPENLAUNCHPAD_UPDATE_KEY = "V7ZKmhKGahfyCdqHRsoyJHMCzGgb1VwBLqS1p+buoj8=";
 				PRODUCT_BUNDLE_IDENTIFIER = org.openlaunchpad.OpenLaunchPad;
 				PRODUCT_NAME = OpenLaunchPad;

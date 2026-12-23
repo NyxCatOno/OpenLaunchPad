@@ -10,7 +10,7 @@
 set -eu
 
 repo_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-github_repo=LuckyFishOno/OpenLaunchPad
+github_repo=NyxCatOno/OpenLaunchPad
 feed_url="https://github.com/$github_repo/releases/latest/download/appcast.xml"
 account=${OPENLAUNCHPAD_KEY_ACCOUNT:-OpenLaunchPad}
 

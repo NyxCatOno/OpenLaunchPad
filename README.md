@@ -9,7 +9,7 @@ Current release: **OpenLaunchPad 1.2.7 (build 10)**.
 OpenLaunchPad gives Apple silicon Macs a familiar full-screen app grid with instant search, folders, drag-and-drop organization, and smooth paging. It is open source, local-first, and built with Swift, AppKit, and Core Animation.
 
 <p align="center">
-  <a href="https://github.com/LuckyFishOno/OpenLaunchPad/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/LuckyFishOno/OpenLaunchPad?display_name=tag&sort=semver"></a>
+  <a href="https://github.com/NyxCatOno/OpenLaunchPad/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/NyxCatOno/OpenLaunchPad?display_name=tag&sort=semver"></a>
   <img alt="macOS 15+" src="https://img.shields.io/badge/macOS-15%2B-black?logo=apple&logoColor=white">
   <img alt="Apple silicon" src="https://img.shields.io/badge/Apple%20silicon-M1%2B-black?logo=apple&logoColor=white">
   <img alt="Swift 6" src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white">
@@ -21,7 +21,7 @@ OpenLaunchPad gives Apple silicon Macs a familiar full-screen app grid with inst
 </p>
 
 <p align="center">
-  <a href="https://github.com/LuckyFishOno/OpenLaunchPad/releases/latest/download/OpenLaunchPad.dmg"><strong>Download OpenLaunchPad</strong></a>
+  <a href="https://github.com/NyxCatOno/OpenLaunchPad/releases/latest/download/OpenLaunchPad.dmg"><strong>Download OpenLaunchPad</strong></a>
   ·
   <a href="#install">Install</a>
   ·
@@ -29,7 +29,7 @@ OpenLaunchPad gives Apple silicon Macs a familiar full-screen app grid with inst
   ·
   <a href="#build-from-source">Build from source</a>
   ·
-  <a href="https://github.com/LuckyFishOno/OpenLaunchPad/issues">Report an issue</a>
+  <a href="https://github.com/NyxCatOno/OpenLaunchPad/issues">Report an issue</a>
 </p>
 
 ## See OpenLaunchPad in action
@@ -87,7 +87,7 @@ Intel Macs are not currently supported.
 
 ## Install
 
-1. Download the latest [`OpenLaunchPad.dmg`](https://github.com/LuckyFishOno/OpenLaunchPad/releases/latest/download/OpenLaunchPad.dmg).
+1. Download the latest [`OpenLaunchPad.dmg`](https://github.com/NyxCatOno/OpenLaunchPad/releases/latest/download/OpenLaunchPad.dmg).
 2. Open the disk image.
 3. Drag **OpenLaunchPad.app** into **Applications**.
 4. Open **OpenLaunchPad** from Applications.
@@ -95,7 +95,7 @@ Intel Macs are not currently supported.
 
 ## First launch
 
-The official app and disk image are signed with Developer ID and notarized by Apple. On first launch, macOS may ask whether you want to open an app downloaded from the internet. Choose **Open** if you downloaded it from [GitHub Releases](https://github.com/LuckyFishOno/OpenLaunchPad/releases/latest).
+The official app and disk image are signed with Developer ID and notarized by Apple. On first launch, macOS may ask whether you want to open an app downloaded from the internet. Choose **Open** if you downloaded it from [GitHub Releases](https://github.com/NyxCatOno/OpenLaunchPad/releases/latest).
 
 With the default Gatekeeper settings, you can leave **Privacy & Security** unchanged. If macOS cannot verify an older copy, download the latest disk image and replace the app in Applications.
 
@@ -124,7 +124,7 @@ Useful interactions:
 ### Build
 
 ```bash
-git clone https://github.com/LuckyFishOno/OpenLaunchPad.git
+git clone https://github.com/NyxCatOno/OpenLaunchPad.git
 cd OpenLaunchPad
 
 xcodebuild \
