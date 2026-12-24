@@ -27,14 +27,13 @@ enum DragSourceOrigin {
     let proxyLayer: CALayer
     let pointerOffset: CGVector
     let trackingButton: AppTileButton
-    let sourceAbsoluteIndex: Int
     var destinationAbsoluteIndex: Int
 
     // OPENLAUNCHPAD_FOLDER_DRAG_ROOT_PARITY_V19
     // Keep one immutable Folder-order snapshot exactly like the root drag's
     // projectionBaselineDocument. Every page turn/reflow is projected from
     // this baseline, never from an already-mutated preview.
-    let baselineApplications: [ApplicationRecord]
+    let projection: FolderDragProjection
     let sourcePage: Int
     var hasCrossedPages = false
 
@@ -59,7 +58,7 @@ enum DragSourceOrigin {
 
     init(
         folderID: UUID, sourceEntry: LaunchpadPageEntry, proxyLayer: CALayer, pointerOffset: CGVector,
-        trackingButton: AppTileButton, sourceAbsoluteIndex: Int, baselineApplications: [ApplicationRecord],
+        trackingButton: AppTileButton, projection: FolderDragProjection,
         sourcePage: Int, sourceTileParent: CALayer, sourceTileIndex: Int
     ) {
         self.folderID = folderID
@@ -67,12 +66,48 @@ enum DragSourceOrigin {
         self.proxyLayer = proxyLayer
         self.pointerOffset = pointerOffset
         self.trackingButton = trackingButton
-        self.sourceAbsoluteIndex = sourceAbsoluteIndex
-        destinationAbsoluteIndex = sourceAbsoluteIndex
-        self.baselineApplications = baselineApplications
+        self.projection = projection
+        destinationAbsoluteIndex = projection.sourceIndex
         self.sourcePage = sourcePage
         self.sourceTileParent = sourceTileParent
         self.sourceTileIndex = sourceTileIndex
+    }
+}
+
+/// Every preview starts from the order captured on pointer down.
+struct FolderDragProjection {
+    let baseline: [ApplicationRecord]
+    let sourceIndex: Int
+
+    init?(applications: [ApplicationRecord], source: ApplicationIdentity) {
+        guard let index = applications.firstIndex(where: { $0.id == source }) else {
+            return nil
+        }
+        baseline = applications
+        sourceIndex = index
+    }
+
+    func applications(at destination: Int) -> [ApplicationRecord]? {
+        guard baseline.indices.contains(destination) else {
+            return nil
+        }
+        var applications = baseline
+        let source = applications.remove(at: sourceIndex)
+        applications.insert(source, at: destination)
+        return applications
+    }
+
+    func destinationIndexForEdgeTurn(direction: Int, targetPage: Int, capacity: Int) -> Int? {
+        guard capacity > 0, targetPage >= 0 else {
+            return nil
+        }
+        let lastIndex = baseline.count - 1
+        guard targetPage <= lastIndex / capacity else {
+            return nil
+        }
+        let start = targetPage * capacity
+        // Enter at the far slot going forward, or the first slot going back.
+        return direction > 0 ? start + min(lastIndex - start, capacity - 1) : start
     }
 }
 

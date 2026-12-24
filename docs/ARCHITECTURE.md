@@ -6,25 +6,21 @@ OpenLaunchPad is a native macOS launcher built with documented system APIs. The 
 
 ## Source map
 
-Paths below link to definitions rather than inferred file names. In particular,
-`LaunchpadWindowController` is defined in `LaunchpadPresentationController.swift`;
-`LaunchpadWindowController.swift` defines `LaunchpadRootView`.
-
 | Area | Start here |
 | --- | --- |
 | Dock launcher and running-agent identity | [main.swift](../Sources/OpenLaunchPad/main.swift), [AgentIdentity](../Sources/AppCore/AgentIdentity.swift) |
 | Agent lifecycle and Sparkle | [agent main](../Sources/OpenLaunchPadAgent/main.swift), [app delegate](../Sources/OpenLaunchPad/OpenLaunchPadAppDelegate.swift), [SparkleUpdates](../Sources/OpenLaunchPadAgent/SparkleUpdates.swift) |
-| Window activation, display selection, dismissal | [LaunchpadPresentationController](../Sources/OpenLaunchPad/LaunchpadPresentationController.swift), [LaunchpadWindow](../Sources/OpenLaunchPad/LaunchpadWindow.swift) |
-| Root view and integration | [LaunchpadWindowController](../Sources/OpenLaunchPad/LaunchpadWindowController.swift), task-specific `LaunchpadRootView+*.swift` extensions |
-| Discovery and live refresh | [AppCatalogActor](../Sources/AppCore/AppCatalogActor.swift), [directory monitor](../Sources/OpenLaunchPad/ApplicationDirectoryMonitor.swift), [catalog refresh](../Sources/OpenLaunchPad/LaunchpadRootView+CatalogRefresh.swift) |
+| Window activation, display selection, dismissal | [LaunchpadWindowController](../Sources/OpenLaunchPad/LaunchpadWindowController.swift), [LaunchpadWindow](../Sources/OpenLaunchPad/LaunchpadWindow.swift) |
+| Root view and integration | [LaunchpadRootView](../Sources/OpenLaunchPad/LaunchpadRootView.swift), [input](../Sources/OpenLaunchPad/LaunchpadRootView+Input.swift), [page rendering](../Sources/OpenLaunchPad/LaunchpadRootView+PageRendering.swift), [idle cleanup](../Sources/OpenLaunchPad/LaunchpadRootView+IdleCleanup.swift) |
+| Discovery and live refresh | [AppCatalogActor](../Sources/AppCore/AppCatalogActor.swift), [directory monitor](../Sources/OpenLaunchPad/ApplicationDirectoryMonitor.swift), [catalog refresh](../Sources/OpenLaunchPad/LaunchpadRootView+CatalogRefresh.swift), [refresh tasks](../Sources/OpenLaunchPad/CatalogRefreshTasks.swift) |
 | Layout persistence and migration | [document](../Sources/AppCore/LauncherLayoutDocument.swift), [store/codec](../Sources/AppCore/LauncherLayoutStore.swift), [file I/O](../Sources/AppCore/LauncherLayoutFileIO.swift), [reconciler](../Sources/AppCore/LauncherLayoutReconciler.swift) |
-| Missing apps and one-app folder recovery | [MissingApplicationLedger](../Sources/AppCore/MissingApplicationLedger.swift), [SplitFolderLedger](../Sources/AppCore/SplitFolderLedger.swift) |
+| Missing apps and one-app folder recovery | [LauncherLayoutRecovery](../Sources/AppCore/LauncherLayoutRecovery.swift), [MissingApplicationLedger](../Sources/AppCore/MissingApplicationLedger.swift), [SplitFolderLedger](../Sources/AppCore/SplitFolderLedger.swift) |
 | Display and layout geometry | [DisplayContext](../Sources/DisplayCore/DisplayContext.swift), [root solver](../Sources/LayoutCore/LayoutConstraintSolver.swift), [folder solver](../Sources/LayoutCore/FolderLayoutConstraintSolver.swift) |
 | Drag transaction and completion | [state machine](../Sources/AppCore/LauncherDragStateMachine.swift), [interaction coordinator](../Sources/OpenLaunchPad/DragInteractionCoordinator.swift), [commit coordinator](../Sources/OpenLaunchPad/DragCommitCoordinator.swift), [target resolver](../Sources/OpenLaunchPad/DragTargetResolver.swift) |
 | Drag visuals and landing | [proxy](../Sources/OpenLaunchPad/DragProxyPresentation.swift), [visual coordinator](../Sources/OpenLaunchPad/DragVisualCoordinator.swift), `LaunchpadRootView+Drag*.swift` |
-| Folders | [presentation owner](../Sources/OpenLaunchPad/FolderPresentation.swift), [paging owner](../Sources/OpenLaunchPad/FolderPagingController.swift), `LaunchpadRootView+Folder*.swift` |
+| Folders | [drag session and projection](../Sources/OpenLaunchPad/LaunchpadDragSession.swift), [presentation owner](../Sources/OpenLaunchPad/FolderPresentation.swift), [paging owner](../Sources/OpenLaunchPad/FolderPagingController.swift), `LaunchpadRootView+Folder*.swift` |
 | Root paging and projection | [page motion](../Sources/AppCore/PageMotionProfile.swift), [input gate](../Sources/AppCore/PageSwipeInputGate.swift), [page swipe](../Sources/OpenLaunchPad/LaunchpadRootView+PageSwipe.swift), [resolved pages](../Sources/OpenLaunchPad/ResolvedLaunchpadItem.swift) |
-| Search and keyboard/accessibility | [search field](../Sources/OpenLaunchPad/LaunchpadSearchField.swift), [grid navigation](../Sources/LayoutCore/GridSelectionNavigator.swift), [tile buttons](../Sources/OpenLaunchPad/AppTileButton.swift), root `keyDown`/`moveSelection` |
+| Search and keyboard/accessibility | [search field](../Sources/OpenLaunchPad/LaunchpadSearchField.swift), [grid navigation](../Sources/LayoutCore/GridSelectionNavigator.swift), [tile buttons](../Sources/OpenLaunchPad/AppTileButton.swift), [selection](../Sources/OpenLaunchPad/LaunchpadRootView+Selection.swift) |
 | Wallpaper, icons, and visual constants | [wallpaper provider](../Sources/OpenLaunchPad/DesktopWallpaperProvider.swift), [icon cache](../Sources/OpenLaunchPad/AppIconCache.swift), [icon prewarming](../Sources/OpenLaunchPad/LaunchpadRootView+IconPrewarming.swift), [visual style](../Sources/OpenLaunchPad/LaunchpadVisualStyle.swift) |
 
 ## Module Boundaries
@@ -103,9 +99,19 @@ Paging is designed around direct manipulation:
 
 Invalidating page content preserves ownership of old surfaces until rebuilding explicitly detaches them. This prevents staged adjacent-page trees from being orphaned after searching or reordering. See [paging measurements and regression checks](PAGING_PERFORMANCE.md).
 
+### Folder drag order
+
+`FolderDragProjection` captures the app order and source index at the start of
+a drag. Reorder previews, edge turns and rollback use that same snapshot.
+`FolderItemDragSession` owns the pointer and layers for the gesture.
+
 ## Search
 
 Search normalization is case-insensitive and width/diacritic tolerant. Matching requires the complete normalized query to appear as one contiguous substring of the application display name.
+
+The catalog and grid use `ApplicationSearch.matches` for nonempty queries.
+Results sort by score, localized display name and finally bundle path.
+Clearing the query restores the saved pages and folders.
 
 The search field treats committed text and IME marked text as separate states. Marked text affects placeholder presentation immediately without prematurely committing it as a search query.
 
@@ -235,20 +241,22 @@ update at the same path makes a different record and a different icon cache key.
 therefore uses it only while the stamp is unchanged and otherwise reads the files
 with `BundleInfoReader`, in the language `Bundle` would use.
 
-Updaters remove an application before its replacement appears. After a complete
-scan, `LauncherLayoutStore` keeps the reference of a missing application for
-`defaultMissingApplicationGrace` (`MissingApplicationLedger`), then removes it at
-the scan requested through `reviewDelay`. The reference is invisible, so the
-following items of its page move up at once; an application that returns in time
-takes its old place again.
+After a complete scan, `LauncherLayoutRecovery` reserves each missing app's
+place for `defaultMissingApplicationGrace` from its own first absence.
+`CatalogRefreshTasks` schedules the next scan using the earliest `reviewDelay`.
+The grid hides unresolved references, so the next visible item moves up.
 
-A folder left with one available application is taken apart at once
-(`SplitFolderLedger`): the application takes the folder's place, and the missing
-references leave the layout so that they take no slot. If one of them returns
-within the same grace, the folder is put back where that application is, with
-its identifier, title, and order. This memory is not saved; after a restart a
-returning application is added at the end. Partial scans change neither ledger,
-and a folder then shows its available applications, even if only one is left.
+If a folder has one available app, `SplitFolderLedger` replaces the folder with
+that app and remembers the original folder in memory. A second app returning
+in time restores the folder at the remaining app's current position. Its ID,
+title, order and other unexpired members survive staggered returns. An app
+placed in another folder stays there. Partial scans leave both ledgers alone.
+Restarting the agent discards the in-memory history.
+
+`LauncherLayoutStore` stages recovery changes until the layout save succeeds.
+A failed write leaves the previous state available for retry. A successful
+reset clears the history even when the default layout already matches the disk.
+
 Because saved pages can hold unresolved references, a visible slot is mapped
 through `ResolvedLaunchpadInsertionIndex` before it is saved.
 

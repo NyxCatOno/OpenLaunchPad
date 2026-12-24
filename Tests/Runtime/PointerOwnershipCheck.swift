@@ -256,10 +256,10 @@ extension PointerOwnershipCheckDelegate {
         let point = root.convert(CGPoint(x: next.button.bounds.midX, y: next.button.bounds.midY), from: next.button)
         send(.leftMouseDown, at: point)
         send(.leftMouseDragged, at: CGPoint(x: point.x + 10, y: point.y))
-        check(value(root, "folderItemDragSession", as: Any.self) != nil, "next drag starts without Escape")
-        let nextContext: Any? = value(root, "folderItemDragSession", as: Any.self)
+        let nextContext = root.folderItemDragSession
+        check(nextContext != nil, "next drag starts without Escape")
         check(
-            nextContext.flatMap { value($0, "sourceAbsoluteIndex", as: Int.self) }
+            nextContext?.projection.sourceIndex
                 == folder.applications.firstIndex { $0.identity == next.button.application.id },
             "reused button starts from its committed index"
         )

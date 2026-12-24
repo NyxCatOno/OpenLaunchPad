@@ -63,6 +63,9 @@ final class UpdateCheckDelegate: NSObject, NSApplicationDelegate {
     private func run() async {
         controller = LaunchpadWindowController()
         controller.showWindow(nil)
+        // Match the other foreground menu checks. Let the controller capture
+        // the previous app before requesting focus for this standalone process.
+        NSApp.activate(ignoringOtherApps: true)
         await until("launcher opens") { launcher.isVisible && launcher.isKeyWindow }
         check(search.updateMenuItem.isHidden, "command is hidden without an updater")
 
@@ -78,6 +81,8 @@ final class UpdateCheckDelegate: NSObject, NSApplicationDelegate {
         updater.canCheckForUpdates = true
         search.refreshUpdateMenuItem()
 
+        // A key window can still be at the first transparent frame.
+        try? await Task.sleep(for: .milliseconds(400))
         var launcherWasVisible = true
         var agentWasActive = false
         updater.onCheck = { [self] in

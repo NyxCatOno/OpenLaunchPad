@@ -48,7 +48,7 @@ public actor AppCatalogActor {
             }
         }
 
-        cachedApplications = applicationsByIdentity.values.sorted(by: Self.sortApplications)
+        cachedApplications = applicationsByIdentity.values.sorted(by: ApplicationSearch.precedes)
         return AppDiscoveryOutcome(
             applications: cachedApplications,
             completeness: completeness
@@ -56,7 +56,14 @@ public actor AppCatalogActor {
     }
 
     public func applications(matching query: String = "") -> [ApplicationRecord] {
-        cachedApplications
+        ApplicationSearch.matches(in: cachedApplications, query: query)
+    }
+}
+
+/// Shared ordering for the catalog and the UI's current layout snapshot.
+public enum ApplicationSearch {
+    public static func matches(in applications: [ApplicationRecord], query: String) -> [ApplicationRecord] {
+        applications
             .compactMap { application in
                 application.searchScore(matching: query).map {
                     (application: application, score: $0)
@@ -66,12 +73,12 @@ public actor AppCatalogActor {
                 if left.score != right.score {
                     return left.score > right.score
                 }
-                return Self.sortApplications(left.application, right.application)
+                return precedes(left.application, right.application)
             }
             .map(\.application)
     }
 
-    private static func sortApplications(_ left: ApplicationRecord, _ right: ApplicationRecord) -> Bool {
+    fileprivate static func precedes(_ left: ApplicationRecord, _ right: ApplicationRecord) -> Bool {
         let nameComparison = left.displayName.localizedStandardCompare(right.displayName)
         if nameComparison == .orderedSame {
             return left.bundleURL.path < right.bundleURL.path

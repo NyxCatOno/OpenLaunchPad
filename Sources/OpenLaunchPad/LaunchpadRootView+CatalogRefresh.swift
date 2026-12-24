@@ -22,7 +22,9 @@ extension LaunchpadRootView {
             let reconciliation = try await layoutStore.reconcileAndCommit(
                 applications: discovery.applications, completeness: discovery.completeness
             )
-            scheduleMissingApplicationReview(after: reconciliation.reviewDelay)
+            catalogRefreshTasks.scheduleReview(after: reconciliation.reviewDelay) { [weak self] in
+                await self?.refreshApplicationsFromDisk()
+            }
             document = reconciliation.document
         } catch {
             document =
@@ -78,34 +80,9 @@ extension LaunchpadRootView {
     }
 
     private func refreshWhenInteractionEnds() {
-        guard catalogRefreshTasks.deferred == nil else {
-            return
-        }
-        catalogRefreshTasks.deferred = Task { @MainActor [weak self] in
-            repeat {
-                try? await Task.sleep(for: .milliseconds(250))
-            } while self?.isCatalogUpdateBlocked == true
-            guard let self else {
-                return
-            }
-            catalogRefreshTasks.deferred = nil
-            await refreshApplicationsFromDisk()
-        }
-    }
-
-    private func scheduleMissingApplicationReview(after delay: TimeInterval?) {
-        catalogRefreshTasks.missingApplicationReview?.cancel()
-        catalogRefreshTasks.missingApplicationReview = nil
-        guard let delay else {
-            return
-        }
-        catalogRefreshTasks.missingApplicationReview = Task { @MainActor [weak self] in
-            try? await Task.sleep(for: .seconds(delay + 1))
-            guard !Task.isCancelled, let self else {
-                return
-            }
-            catalogRefreshTasks.missingApplicationReview = nil
-            await refreshApplicationsFromDisk()
-        }
+        catalogRefreshTasks.refreshWhenReady(
+            isBlocked: { [weak self] in self?.isCatalogUpdateBlocked == true },
+            refresh: { [weak self] in await self?.refreshApplicationsFromDisk() }
+        )
     }
 }

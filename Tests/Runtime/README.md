@@ -61,14 +61,14 @@ A nonzero failure count, crash, or interrupted run is not a pass.
 | [DragInteractionCheck](DragInteractionCheck.swift) | Drag phases, invalid commits, rollback, dismissal shielding, deferred pointer retirement, repeatable cleanup |
 | [DragTargetResolverCheck](DragTargetResolverCheck.swift) | Folder acquisition, insertion fallback, approach suppression, stationary gutter dwell, missing targets, LTR/RTL cross-page slots |
 | [DragVisualCoordinatorCheck](DragVisualCoordinatorCheck.swift) | Proxy-identity/token handoffs, replacement, late callbacks, idle retirement |
-| [FolderPagingCheck](FolderPagingCheck.swift) | Selection/page ownership, cache replacement, layer release, swipe tracking/settling, cancellation, exactly-once adoption |
+| [FolderPagingCheck](FolderPagingCheck.swift) | Selection/page ownership, drag order and edge-turn destinations, cache replacement, layer release, swipe tracking/settling, cancellation, exactly-once adoption |
 | [FolderPresentationCheck](FolderPresentationCheck.swift) | Animation identity, stale completions, icon cancellation, layer/editor cleanup, preserving the active pointer owner |
 | [GridKeyboardNavigationCheck](GridKeyboardNavigationCheck.swift) | Root key routing, initial/off-page selection, short/empty saved pages, page-local rows, stopping at the first/last page, LTR/RTL, packed search, unchanged persistence |
 | [IconCacheScaleCheck](IconCacheScaleCheck.swift) | Original P3 image identity/bit depth, scale upgrades, late smaller loads, invalidation |
 | [IconPrewarmCheck](IconPrewarmCheck.swift) | Folder-child priority, deduplication, catalog fallback, independent task cancellation |
 | [OpacityCurveCheck](OpacityCurveCheck.swift) | Curve slicing, reversal, endpoints, normalized key times, every 1% opacity boundary |
 | [PageSwipeLifecycleCheck](PageSwipeLifecycleCheck.swift) | Frame-coalesced root swipe, generation invalidation, cancellation, page/layer ownership at three widths |
-| [ResolvedPageCheck](ResolvedPageCheck.swift) | Explicit page ranges, empty pages, packed search, visible-to-persisted insertion mapping |
+| [ResolvedPageCheck](ResolvedPageCheck.swift) | Explicit page ranges, empty pages, packed search, match ranking and equal-name tie breaks, visible-to-persisted insertion mapping |
 | [WallpaperCanvasCheck](WallpaperCanvasCheck.swift) | Shared image ownership, display geometry, accessibility, inverse-transform stability, no discovery/persistence |
 | [WallpaperRasterCheck](WallpaperRasterCheck.swift) | Bounded material geometry, scale/clip modes, native plain menu rows, raster storage |
 

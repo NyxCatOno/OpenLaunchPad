@@ -128,11 +128,11 @@ extension LaunchpadRootView {
         context.isEdgePageTurnInFlight = true
 
         let metrics = solver.solveFolder(
-            display: displayContext, requested: layoutPreferences, itemCount: context.baselineApplications.count
+            display: displayContext, requested: layoutPreferences, itemCount: context.projection.baseline.count
         )
         let scale = window?.backingScaleFactor ?? displayContext.backingScaleFactor
         let baselineFolder = ResolvedLaunchpadFolder(
-            id: folder.id, title: folder.title, applications: context.baselineApplications
+            id: folder.id, title: folder.title, applications: context.projection.baseline
         )
         let built = makeFolderPageLayer(
             folder: baselineFolder, metrics: metrics, pageIndex: context.sourcePage, scale: scale
@@ -194,7 +194,7 @@ extension LaunchpadRootView {
         folderPresentation.folderPresentations = restored.presentations
         updateFolderPageIndicator(pageCount: metrics.pageCount)
 
-        let sourceLocalIndex = context.sourceAbsoluteIndex - context.sourcePage * metrics.itemsPerPage
+        let sourceLocalIndex = context.projection.sourceIndex - context.sourcePage * metrics.itemsPerPage
         let destination =
             folderPageItemFrames(
                 localIndex: sourceLocalIndex, visibleCount: restored.applications.count, metrics: metrics

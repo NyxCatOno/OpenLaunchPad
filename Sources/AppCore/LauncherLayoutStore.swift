@@ -104,8 +104,7 @@ public actor LauncherLayoutStore {
     private let fileIO: any LauncherLayoutFileIO
     private let codec: LauncherLayoutCodec
     private var cachedDocument: LauncherLayoutDocument?
-    private var missingApplications: MissingApplicationLedger
-    private var splitFolders: SplitFolderLedger
+    private var recovery: LauncherLayoutRecovery
 
     /// Long enough for an updater or a manual reinstall to finish.
     public static let defaultMissingApplicationGrace: TimeInterval = 600
@@ -119,8 +118,7 @@ public actor LauncherLayoutStore {
         self.fileURL = fileURL
         self.fileIO = fileIO
         self.codec = codec
-        missingApplications = MissingApplicationLedger(grace: missingApplicationGrace)
-        splitFolders = SplitFolderLedger(grace: missingApplicationGrace)
+        recovery = LauncherLayoutRecovery(grace: missingApplicationGrace)
     }
 
     public nonisolated static var defaultFileURL: URL {
@@ -279,58 +277,14 @@ public actor LauncherLayoutStore {
             )
         }
 
-        let reconciliation = reconcile(
-            currentDocument,
-            with: applications,
-            completeness: completeness,
-            now: now
-        )
-        let reviewDelay = missingApplications.timeUntilReview(at: now)
-        guard reconciliation.document.pages != currentDocument.pages else {
-            return LauncherLayoutReconciliationResult(
-                document: currentDocument,
-                report: reconciliation.report,
-                reviewDelay: reviewDelay
-            )
-        }
-
-        let committedDocument = try commit(reconciliation.document, replacing: currentDocument)
+        // Stage the ledgers alongside the document. A failed save must leave
+        // both the layout and the retry information at the same revision.
+        var pending = recovery
+        let result = pending.reconcile(currentDocument, with: applications, completeness: completeness, now: now)
+        let saved = try commitIfChanged(result.document, replacing: currentDocument)
+        recovery = pending
         return LauncherLayoutReconciliationResult(
-            document: committedDocument,
-            report: reconciliation.report,
-            reviewDelay: reviewDelay
-        )
-    }
-
-    private func reconcile(
-        _ document: LauncherLayoutDocument,
-        with applications: [ApplicationRecord],
-        completeness: LauncherCatalogCompleteness,
-        now: TimeInterval
-    ) -> LauncherLayoutReconciliationResult {
-        let reconciliation = LauncherLayoutReconciler.reconcile(
-            document,
-            with: applications,
-            completeness: completeness
-        )
-        // A partial scan keeps every reference and says nothing about absence.
-        guard completeness == .complete else {
-            return reconciliation
-        }
-        missingApplications.record(missing: Set(reconciliation.report.removedApplications), at: now)
-        let reserved = missingApplications.reserved(at: now)
-        let result = reserved.isEmpty ? reconciliation : LauncherLayoutReconciler.reconcile(
-            document,
-            with: applications,
-            completeness: completeness,
-            reserving: reserved
-        )
-        // A folder with one available application is taken apart at once and
-        // put back if one of the others returns in time.
-        var shown = result.document
-        shown.pages = splitFolders.apply(to: shown.pages, available: Set(applications.map(\.id)), at: now)
-        return LauncherLayoutReconciliationResult(
-            document: shown, report: result.report, reviewDelay: result.reviewDelay
+            document: saved, report: result.report, reviewDelay: result.reviewDelay
         )
     }
 
@@ -350,6 +304,16 @@ public actor LauncherLayoutStore {
             applications: applications,
             revision: currentDocument.revision
         )
+        let saved = try commitIfChanged(candidate, replacing: currentDocument)
+        // A confirmed reset also discards recovery history when no write was needed.
+        recovery = LauncherLayoutRecovery(grace: recovery.grace)
+        return saved
+    }
+
+    private func commitIfChanged(
+        _ candidate: LauncherLayoutDocument,
+        replacing currentDocument: LauncherLayoutDocument
+    ) throws -> LauncherLayoutDocument {
         guard candidate.pages != currentDocument.pages else {
             return currentDocument
         }

@@ -12,7 +12,7 @@ extension LaunchpadRootView {
         }
         updateFolderDropPreview(context, at: center)
 
-        guard context.destinationAbsoluteIndex != context.sourceAbsoluteIndex,
+        guard context.destinationAbsoluteIndex != context.projection.sourceIndex,
               let geometry = folderReorderGeometry(),
               geometry.folder.id == context.folderID,
               case let .application(sourceApplication) = context.sourceEntry.item

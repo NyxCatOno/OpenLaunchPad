@@ -209,12 +209,15 @@ extension CatalogRefreshCheck {
 
         // Another writer advances the store: this drop cannot be saved, but the
         // next one must not inherit the stale revision.
+        // A previous run's temporary ID can still be reserved by the store.
         let temporary = ApplicationRecord(
-            displayName: "Temporary", bundleIdentifier: "test.catalog.temporary",
+            displayName: "Temporary", bundleIdentifier: "test.catalog.temporary.\(UUID().uuidString)",
             bundleURL: directory.appendingPathComponent("Temporary.app")
         )
         let conflicting = try await drag {
-            _ = try await root.layoutStore.reconcileAndCommit(applications: root.applications + [temporary])
+            let snapshot = root.layoutDocument.revision
+            let result = try await root.layoutStore.reconcileAndCommit(applications: root.applications + [temporary])
+            check(result.document.revision > snapshot, "the competing writer advances the revision")
         }
         check(!conflicting, "a conflicting drop is not saved")
         check(await storedRevision() == root.layoutDocument.revision, "the view adopts the stored layout after it")

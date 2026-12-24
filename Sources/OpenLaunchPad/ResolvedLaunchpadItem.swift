@@ -164,25 +164,7 @@ enum ResolvedLaunchpadItemFactory {
     ) -> [ResolvedLaunchpadItem] {
         let normalizedQuery = query.trimmingCharacters(in: .whitespacesAndNewlines)
         if !normalizedQuery.isEmpty {
-            return applications
-                .compactMap { application in
-                    application.searchScore(matching: normalizedQuery).map {
-                        (application: application, score: $0)
-                    }
-                }
-                .sorted { left, right in
-                    if left.score != right.score {
-                        return left.score > right.score
-                    }
-                    let nameComparison = left.application.displayName.localizedStandardCompare(
-                        right.application.displayName
-                    )
-                    if nameComparison != .orderedSame {
-                        return nameComparison == .orderedAscending
-                    }
-                    return left.application.bundleURL.path < right.application.bundleURL.path
-                }
-                .map(\.application)
+            return ApplicationSearch.matches(in: applications, query: normalizedQuery)
                 .map(ResolvedLaunchpadItem.application)
         }
 

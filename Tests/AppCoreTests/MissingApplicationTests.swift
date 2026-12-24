@@ -157,6 +157,91 @@ final class MissingApplicationTests: XCTestCase {
         XCTAssertEqual(after.document.pages, before.pages)
     }
 
+    func testResetForgetsSplitFolderEvenWhenPagesAlreadyMatch() async throws {
+        for apps in [[gamma, beta], [beta, gamma]] {
+            let store = try await storeWithFolder()
+            _ = try await store.reconcileAndCommit(applications: [gamma, beta], now: 100)
+            let reset = try await store.reset(applications: apps, completeness: .complete)
+            let restored = try await store.reconcileAndCommit(applications: apps + [alpha], now: 101)
+            XCTAssertEqual(restored.document.items, reset.items + [reference(alpha)])
+            XCTAssertNil(restored.reviewDelay)
+        }
+    }
+
+    func testFailedRestorationDoesNotConsumeFolder() async throws {
+        let store = try await storeWithFolder()
+        let original = try await store.load()
+        let during = try await store.reconcileAndCommit(applications: [gamma, beta], now: 100)
+        try await withBlockedWrite(store) {
+            _ = try await store.reconcileAndCommit(applications: [alpha, beta, gamma], now: 105)
+        }
+        let stored = try await store.load()
+        XCTAssertEqual(stored, during.document)
+        let retry = try await store.reconcileAndCommit(applications: [alpha, beta, gamma], now: 110)
+        XCTAssertEqual(retry.document.pages, original.pages)
+    }
+
+    func testFailedResetPreservesSplitFolder() async throws {
+        let store = try await storeWithFolder()
+        let original = try await store.load()
+        _ = try await store.reconcileAndCommit(applications: [gamma, beta], now: 100)
+        try await withBlockedWrite(store) {
+            _ = try await store.reset(applications: [beta, gamma], completeness: .complete)
+        }
+        let retry = try await store.reconcileAndCommit(applications: [alpha, beta, gamma], now: 110)
+        XCTAssertEqual(retry.document.pages, original.pages)
+    }
+
+    func testSplitFolderRecoversMembersInStages() async throws {
+        let store = try await storeWithFolder(members: [alpha, gamma, delta])
+        let original = try await store.load()
+        _ = try await store.reconcileAndCommit(applications: [delta, beta], now: 100)
+        _ = try await store.reconcileAndCommit(applications: [delta, beta], now: 105)
+        let first = try await store.reconcileAndCommit(applications: [gamma, delta, beta], now: 115)
+        XCTAssertEqual(first.reviewDelay, 45)
+        let last = try await store.reconcileAndCommit(applications: [alpha, beta, gamma, delta], now: 159)
+        XCTAssertEqual(last.document.pages, original.pages)
+        XCTAssertNil(last.reviewDelay)
+    }
+
+    func testPartialReturnDoesNotStrandAnAppOutsideTheFolder() async throws {
+        let store = try await storeWithFolder(members: [alpha, gamma, delta])
+        let original = try await store.load()
+        _ = try await store.reconcileAndCommit(applications: [delta, beta], now: 100)
+        _ = try await store.reconcileAndCommit(
+            applications: [alpha, delta, beta], completeness: .partial, now: 110
+        )
+        _ = try await store.reconcileAndCommit(applications: [gamma, delta, beta], now: 120)
+        let last = try await store.reconcileAndCommit(applications: [alpha, beta, gamma, delta], now: 130)
+        XCTAssertEqual(last.document.pages, original.pages)
+    }
+
+    func testSplitFolderKeepsIndividualDeadlines() async throws {
+        let store = try await storeWithFolder(members: [alpha, gamma, delta])
+        _ = try await store.reconcileAndCommit(applications: [gamma, delta, beta], now: 100)
+        _ = try await store.reconcileAndCommit(applications: [delta, beta], now: 140)
+        let after = try await store.reconcileAndCommit(applications: [alpha, beta, gamma, delta], now: 165)
+        guard case let .folder(folder) = after.document.items.first else {
+            return XCTFail("Expected the unexpired members to reunite")
+        }
+        XCTAssertEqual(folder.applications.map(\.identity), [gamma.id, delta.id])
+        XCTAssertEqual(after.document.items.last, reference(alpha))
+    }
+
+    private func withBlockedWrite(_ store: LauncherLayoutStore, operation: () async throws -> Void) async throws {
+        let files = FileManager.default
+        let url = store.fileURL
+        let backup = url.appendingPathExtension("backup")
+        try files.moveItem(at: url, to: backup)
+        try files.createDirectory(at: url, withIntermediateDirectories: false)
+        do {
+            try await operation()
+            XCTFail("Expected a write error")
+        } catch is CocoaError {}
+        try files.removeItem(at: url)
+        try files.moveItem(at: backup, to: url)
+    }
+
     private func storeWithoutFolder() async throws -> LauncherLayoutStore {
         try await store(items: [alpha, gamma, beta].map(reference))
     }

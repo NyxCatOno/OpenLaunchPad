@@ -4,7 +4,7 @@
 
 **A fast, native Launchpad-style app launcher for modern macOS.**
 
-Current release: **OpenLaunchPad 1.2.8 (build 11)**.
+Current release: **OpenLaunchPad 1.2.9 (build 12)**. [Folder recovery fixes](CHANGELOG.md#129-build-12--2026-12-25)
 
 OpenLaunchPad gives Apple silicon Macs a familiar full-screen app grid with instant search, folders, drag-and-drop organization, and smooth paging. It is open source, local-first, and built with Swift, AppKit, and Core Animation.
 

@@ -64,9 +64,9 @@ control flow, `await`/`try` boundaries, named generic parameters, and
 documentation-comment intent, and
 keep multiline statement braces compatible with SwiftLint. Third-party,
 generated/build output, and the local website are excluded.
-The root view's pre-existing file/type length exceptions remain local to
-`LaunchpadWindowController.swift`; other length warnings are addressed by
-focused helpers and extensions. These are local checks, not CI enforcement.
+Keep root view responsibilities in focused `LaunchpadRootView+*.swift`
+extensions. The root view follows the same file and type length checks as
+the rest of the app.
 
 Regenerate only when changing `project.yml` or project
 structure that requires it; avoid unrelated generated-file changes.

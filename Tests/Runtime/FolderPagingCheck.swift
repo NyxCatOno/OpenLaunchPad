@@ -1,3 +1,4 @@
+import AppCore
 import AppKit
 import QuartzCore
 
@@ -10,9 +11,33 @@ import QuartzCore
             assertions += 1
         }
         checkSelection(check)
+        checkDragProjection(check)
         checkCancellation(check)
         checkSwipeLifecycle(check)
         print("FOLDER PAGING: \(assertions) assertions passed")
+    }
+
+    private static func checkDragProjection(_ check: (Bool, String) -> Void) {
+        let apps = (0 ..< 8).map { index in
+            ApplicationRecord(
+                displayName: "App \(index)", bundleIdentifier: "test.paging.\(index)",
+                bundleURL: URL(fileURLWithPath: "/Applications/\(index).app")
+            )
+        }
+        guard let projection = FolderDragProjection(applications: apps, source: apps[1].id) else {
+            preconditionFailure("Missing source")
+        }
+        func destination(_ direction: Int, _ page: Int) -> Int? {
+            projection.destinationIndexForEdgeTurn(direction: direction, targetPage: page, capacity: 3)
+        }
+        check(destination(1, 1) == 5, "Forward turn ends at the last slot")
+        check(destination(1, 2) == 7, "Short final page has no extra slot")
+        check(destination(-1, 1) == 3, "Reverse turn starts at the first slot")
+        check(destination(1, 3) == nil && destination(-1, -1) == nil, "Page turns stay in bounds")
+        check(projection.applications(at: 7)?.last == apps[1], "The dragged item moves to the end")
+        check(projection.applications(at: 1) == apps, "Reversing a preview uses the original order")
+        check(projection.applications(at: 8) == nil, "Invalid destination is rejected")
+        check(FolderDragProjection(applications: [], source: apps[1].id) == nil, "Missing source is rejected")
     }
 
     @MainActor private static func checkSelection(_ check: (Bool, String) -> Void) {

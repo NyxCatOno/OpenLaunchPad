@@ -8,68 +8,80 @@ import Foundation
 /// identifier, title, and order. The memory is not saved: after a restart, a
 /// returning application is added at the end like a new one.
 struct SplitFolderLedger: Sendable {
-    private let grace: TimeInterval
-    private var folders: [UUID: (folder: LauncherFolder, since: TimeInterval)] = [:]
+    private struct Entry: Sendable {
+        var folder: LauncherFolder
+        let remaining: ApplicationIdentity
+    }
 
-    init(grace: TimeInterval) {
-        self.grace = grace
+    private var folders: [UUID: Entry] = [:]
+
+    /// Discard expired members before this scan can report them as new apps.
+    mutating func pendingMembers(reserved: Set<ApplicationIdentity>) -> Set<ApplicationIdentity> {
+        var pending: Set<ApplicationIdentity> = []
+        for (id, var entry) in folders {
+            let remaining = entry.remaining
+            entry.folder.applications.removeAll { $0.identity != remaining && !reserved.contains($0.identity) }
+            guard entry.folder.applications.count > 1 else {
+                folders[id] = nil
+                continue
+            }
+            folders[id] = entry
+            for member in entry.folder.applications where member.identity != remaining {
+                pending.insert(member.identity)
+            }
+        }
+        return pending
     }
 
     mutating func apply(
         to pages: [[LauncherLayoutItem]],
         available: Set<ApplicationIdentity>,
-        at now: TimeInterval
-    ) -> [[LauncherLayoutItem]] {
-        folders = folders.filter { now - $0.value.since < grace }
-        return split(reassemble(pages, available: available), available: available, at: now)
-    }
-
-    private mutating func reassemble(
-        _ pages: [[LauncherLayoutItem]],
-        available: Set<ApplicationIdentity>
+        reserved: Set<ApplicationIdentity>
     ) -> [[LauncherLayoutItem]] {
         var pages = pages
         for (id, entry) in folders.sorted(by: { $0.key.uuidString < $1.key.uuidString }) {
-            let folder = entry.folder
-            let members = Set(folder.applications.map(\.identity))
-            let present = Set(Self.topLevelApplications(in: pages)).intersection(members).intersection(available)
-            // The user moved the remaining application away, or reused the folder.
-            guard !present.isEmpty, !Self.contains(folder: id, in: pages) else {
+            let topLevel = Set(Self.topLevelApplications(in: pages))
+            let occupied = pages.joined().compactMap { item -> LauncherFolder? in
+                guard case let .folder(folder) = item else {
+                    return nil
+                }
+                return folder
+            }
+            guard topLevel.contains(entry.remaining), !occupied.contains(where: { $0.id == id }) else {
                 folders[id] = nil
                 continue
             }
+            var restored = entry.folder
+            let present = Set(restored.applications.map(\.identity)).intersection(topLevel).intersection(available)
             guard present.count >= 2 else {
                 continue
             }
-            var restored = folder
-            restored.applications = folder.applications.filter { present.contains($0.identity) }
-            pages = Self.replace(present, with: .folder(restored), in: pages)
+            // A partial scan can append a temporarily visible member at the
+            // root. Reclaim it unless the user placed it inside another folder.
+            let nested = Set(occupied.flatMap(\.applications).map(\.identity))
+            let members = present.union(reserved.subtracting(nested))
+            restored.applications.removeAll { !members.contains($0.identity) }
+            pages = Self.restore(restored, at: entry.remaining, in: pages)
             folders[id] = nil
         }
-        return pages
+        return split(pages, available: available)
     }
 
     private mutating func split(
         _ pages: [[LauncherLayoutItem]],
-        available: Set<ApplicationIdentity>,
-        at now: TimeInterval
+        available: Set<ApplicationIdentity>
     ) -> [[LauncherLayoutItem]] {
-        var result: [[LauncherLayoutItem]] = []
-        for page in pages {
-            var items: [LauncherLayoutItem] = []
-            for item in page {
+        pages.map { page in
+            page.map { item in
                 guard case let .folder(folder) = item,
                       let remaining = Self.onlyAvailable(in: folder, available: available)
                 else {
-                    items.append(item)
-                    continue
+                    return item
                 }
-                folders[folder.id] = (folder, now)
-                items.append(.application(remaining))
+                folders[folder.id] = Entry(folder: folder, remaining: remaining.identity)
+                return .application(remaining)
             }
-            result.append(items)
         }
-        return result
     }
 
     private static func onlyAvailable(
@@ -89,29 +101,18 @@ struct SplitFolderLedger: Sendable {
         }
     }
 
-    private static func contains(folder id: UUID, in pages: [[LauncherLayoutItem]]) -> Bool {
-        pages.flatMap(\.self).contains { item in
-            guard case let .folder(folder) = item else {
-                return false
-            }
-            return folder.id == id
-        }
-    }
-
-    /// Puts `item` where the first of `members` is and removes the others.
-    private static func replace(
-        _ members: Set<ApplicationIdentity>,
-        with item: LauncherLayoutItem,
+    private static func restore(
+        _ folder: LauncherFolder,
+        at remaining: ApplicationIdentity,
         in pages: [[LauncherLayoutItem]]
     ) -> [[LauncherLayoutItem]] {
-        var placed = false
+        let members = Set(folder.applications.map(\.identity))
         return pages.map { page in
             page.compactMap { candidate in
                 guard case let .application(reference) = candidate, members.contains(reference.identity) else {
                     return candidate
                 }
-                defer { placed = true }
-                return placed ? nil : item
+                return reference.identity == remaining ? .folder(folder) : nil
             }
         }
     }

@@ -30,6 +30,7 @@ import Foundation
                 == nil, "A stale visible identity mapping is rejected"
         )
 
+        verifySearchOrdering(check: check)
         verifyProjection(records: records, check: check)
         print("RESOLVED PAGES: \(checks) assertions passed")
     }
@@ -53,6 +54,22 @@ import Foundation
                 )
             }
         }
+    }
+
+    private static func verifySearchOrdering(check: (Bool, String) -> Void) {
+        let duplicate = ApplicationRecord(
+            displayName: "Safari", bundleIdentifier: "test.resolved.other",
+            bundleURL: URL(fileURLWithPath: "/Users/test/Applications/Safari.app")
+        )
+        let expected = [app("Safari"), duplicate, app("Safari Preview"), app("My Safari")]
+        let applications = expected.reversed() + [app("Other")]
+        let results = ResolvedLaunchpadItemFactory.makeItems(
+            document: LauncherLayoutDocument(), applications: applications, query: "  SAFARI  "
+        )
+        check(
+            results.map(\.id) == expected.map { LauncherLayoutItemIdentifier.application($0.id) },
+            "Search ranks exact, prefix and interior matches and breaks equal names by path"
+        )
     }
 
     private static func verifyProjection(records: [ApplicationRecord], check: (Bool, String) -> Void) {

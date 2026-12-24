@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.2.9 (build 12) — 2026-12-25
+
+### Folder recovery
+
+- Apps that return in stages during an update can rejoin the same folder in their original order. Each missing app keeps its own ten-minute window while OpenLaunchPad is running.
+- Resetting the layout clears old folder history, even if the grid already matches the default layout.
+- If saving a restored folder fails, the next scan can retry without losing its name or order.
+
+### 繁體中文
+
+- 更新期間暫時消失的 App 即使分批回來，也能依原順序回到原資料夾。OpenLaunchPad 持續執行時，每個 App 各有 10 分鐘的保留時間。
+- 重置排列後，即使畫面原本就與預設排列相同，舊資料夾也不會再次出現。
+- 如果還原資料夾時儲存失敗，下次掃描仍可重試，保留原本的名稱和順序。
+
 ## 1.2.8 (build 11) — 2026-12-25
 
 ### App discovery
