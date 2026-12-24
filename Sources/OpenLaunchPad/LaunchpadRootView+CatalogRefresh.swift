@@ -2,6 +2,14 @@ import AppCore
 import AppKit
 
 extension LaunchpadRootView {
+    static func makeCatalog(source: any AppDiscoverySource = StandardApplicationDiscoverySource()) -> AppCatalogActor {
+        AppCatalogActor(sources: [source], excludedBundleIdentifiers: [
+            "org.openlaunchpad.OpenLaunchPadAgent",
+            "org.openlaunch.OpenLaunch", "org.openlaunch.OpenLaunchAgent",
+            "org.launchpane.LaunchPane", "org.launchpane.LaunchPaneAgent",
+        ])
+    }
+
     func refreshApplicationsFromDisk() async {
         let discovery = await catalog.refreshOutcome()
         guard !isCatalogUpdateBlocked else {

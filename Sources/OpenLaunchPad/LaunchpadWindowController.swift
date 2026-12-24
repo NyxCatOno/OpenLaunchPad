@@ -16,12 +16,7 @@ import QuartzCore
 // swiftlint:disable:next type_body_length
 @MainActor final class LaunchpadRootView: NSView, NSTextFieldDelegate {
     let solver = LayoutConstraintSolver()
-    let catalog = AppCatalogActor(excludedBundleIdentifiers: [
-        "org.openlaunchpad.OpenLaunchPad", "org.openlaunchpad.OpenLaunchPadAgent",
-        "org.openlaunch.OpenLaunch", "org.openlaunch.OpenLaunchAgent",
-        "org.launchpane.LaunchPane", "org.launchpane.LaunchPaneAgent",
-        "org.openlaunchpad.OpenLaunchpad", "org.openlaunchpad.OpenLaunchpadAgent",
-    ])
+    let catalog = LaunchpadRootView.makeCatalog()
     let layoutStore = LauncherLayoutStore(fileURL: LaunchpadRuntimePaths.layoutFileURL)
     let iconCache = AppIconCache()
     private let wallpaperView = NSView()
@@ -1051,7 +1046,10 @@ extension LaunchpadRootView {
     }
 
     func launch(_ application: ApplicationRecord) {
-        if NSWorkspace.shared.open(application.bundleURL) {
+        // Opening the Dock launcher would toggle the agent again after dismissal.
+        let isLauncher = application.bundleIdentifier?.caseInsensitiveCompare("org.openlaunchpad.OpenLaunchPad")
+            == .orderedSame
+        if isLauncher || NSWorkspace.shared.open(application.bundleURL) {
             requestClose()
         }
     }

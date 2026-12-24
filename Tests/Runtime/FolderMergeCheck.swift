@@ -245,9 +245,7 @@ import QuartzCore
     }
 
     func run() async throws {
-        let discovery = await AppCatalogActor(excludedBundleIdentifiers: [
-            "org.openlaunchpad.OpenLaunchPad", "org.openlaunchpad.OpenLaunchPadAgent",
-        ]).refreshOutcome()
+        let discovery = await LaunchpadRootView.makeCatalog().refreshOutcome()
         precondition(discovery.completeness == .complete, "Needs a complete installed-app catalog")
         references = discovery.applications.map(LauncherApplicationReference.init(application:))
         fixture = LauncherLayoutDocument(revision: 900, items: references.map(LauncherLayoutItem.application))

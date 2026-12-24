@@ -3,6 +3,33 @@ import Foundation
 import XCTest
 
 final class AppCatalogActorTests: XCTestCase {
+    func testHiddenFilesAndLinksDoNotSkipVisibleSiblingDirectories() throws {
+        let files = FileManager.default
+        let root = files.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? files.removeItem(at: root) }
+        try files.createDirectory(at: root, withIntermediateDirectories: true)
+
+        // Directory enumeration order varies. Mix several hidden entries with
+        // visible subfolders so a hidden file can precede a folder.
+        var expected: Set<String> = []
+        for index in 0 ..< 12 {
+            let hiddenFile = root.appendingPathComponent(".Hidden-\(index)")
+            try Data().write(to: hiddenFile)
+            try files.createSymbolicLink(
+                at: root.appendingPathComponent(".Link-\(index)"), withDestinationURL: hiddenFile
+            )
+            let name = "Visible\(index).app"
+            let bundle = root.appendingPathComponent("Suite\(index)/\(name)/Contents")
+            try files.createDirectory(at: bundle, withIntermediateDirectories: true)
+            expected.insert(name)
+        }
+
+        let outcome = try StandardApplicationDiscoverySource(roots: [root]).discoverApplicationsWithCompleteness()
+
+        XCTAssertEqual(outcome.completeness, .complete)
+        XCTAssertEqual(outcome.applications.map(\.bundleURL.lastPathComponent).sorted(), expected.sorted())
+    }
+
     func testDiscoveryIncludesHiddenApplicationLinkToVisibleBundle() throws {
         let temporary = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: temporary) }
@@ -55,27 +82,27 @@ final class AppCatalogActorTests: XCTestCase {
     }
 
     func testRefreshExcludesConfiguredBundleIdentifiers() async {
-        let openLaunch = makeApplication(
+        let launcher = makeApplication(
             name: "OpenLaunchPad",
             path: "/Applications/OpenLaunchPad.app",
             bundleIdentifier: "org.openlaunchpad.OpenLaunchPad"
         )
-        let safari = makeApplication(
-            name: "Safari",
-            path: "/Applications/Safari.app",
-            bundleIdentifier: "com.apple.Safari"
+        let agent = makeApplication(
+            name: "OpenLaunchPadAgent",
+            path: "/Applications/OpenLaunchPadAgent.app",
+            bundleIdentifier: "org.openlaunchpad.OpenLaunchPadAgent"
         )
         let catalog = AppCatalogActor(
-            sources: [StubSource(applications: [openLaunch, safari])],
+            sources: [StubSource(applications: [launcher, agent])],
             // Bundle identifiers are matched case-insensitively.
-            excludedBundleIdentifiers: ["ORG.OPENLAUNCHPAD.OPENLAUNCHPAD"]
+            excludedBundleIdentifiers: ["ORG.OPENLAUNCHPAD.OPENLAUNCHPADAGENT"]
         )
 
         let applications = await catalog.refresh()
         let searchResults = await catalog.applications(matching: "OpenLaunchPad")
 
-        XCTAssertEqual(applications, [safari])
-        XCTAssertTrue(searchResults.isEmpty)
+        XCTAssertEqual(applications, [launcher])
+        XCTAssertEqual(searchResults, [launcher])
     }
 
     func testRefreshUsesStableIdentityAcrossMovesAndRenames() async {

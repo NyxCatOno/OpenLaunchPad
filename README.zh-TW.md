@@ -4,7 +4,7 @@
 
 **為現代 macOS 打造，快速、原生的 Launchpad 風格應用程式啟動器。**
 
-目前版本：**OpenLaunchPad 1.2.7（build 10）**。
+目前版本：**OpenLaunchPad 1.2.8（build 11）**。
 
 OpenLaunchPad 為 Apple silicon Mac 帶來熟悉的全螢幕應用程式網格，支援即時搜尋、資料夾、拖放整理與流暢翻頁。專案開源，以本機運作為優先，使用 Swift、AppKit 與 Core Animation 開發。
 
@@ -101,6 +101,8 @@ OpenLaunchPad 為 Apple silicon Mac 帶來熟悉的全螢幕應用程式網格�
 ## 基本操作
 
 OpenLaunchPad 開啟後會顯示全螢幕應用程式網格。安裝至 `/Applications`、`/System/Applications` 或 `~/Applications`（包含其中的子資料夾）的新應用程式會被自動偵測並加入版面。刪除的應用程式會立刻從網格移除；被更新程式取代的應用程式會回到原本的位置與資料夾。
+
+OpenLaunchPad 本身也會出現在網格與搜尋結果中。點選它的圖示即可收起啟動台，背景程式則保持隱藏。
 
 - 直接輸入文字即可搜尋。
 - 拖曳應用程式可調整順序。

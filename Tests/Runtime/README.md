@@ -56,7 +56,7 @@ A nonzero failure count, crash, or interrupted run is not a pass.
 
 | Check | Behavior covered |
 | --- | --- |
-| [CatalogRefreshCheck](CatalogRefreshCheck.swift) | Deferred refresh during drag/folder use, save-conflict recovery, partial discovery, icon changes, subfolder monitoring |
+| [CatalogRefreshCheck](CatalogRefreshCheck.swift) | Deferred refresh during drag/folder use, save-conflict recovery, partial discovery, icon changes, subfolder monitoring, launcher visibility and dismissal |
 | [DragCommitCoordinatorCheck](DragCommitCoordinatorCheck.swift) | Both persistence/visual completion orders, exactly-once finalization, stale callbacks, failure/discard |
 | [DragInteractionCheck](DragInteractionCheck.swift) | Drag phases, invalid commits, rollback, dismissal shielding, deferred pointer retirement, repeatable cleanup |
 | [DragTargetResolverCheck](DragTargetResolverCheck.swift) | Folder acquisition, insertion fallback, approach suppression, stationary gutter dwell, missing targets, LTR/RTL cross-page slots |

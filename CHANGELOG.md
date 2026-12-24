@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.8 (build 11) — 2026-12-25
+
+### App discovery
+
+- Fixed a scan issue that could hide apps in a subfolder when a hidden file or link appeared just before it. The same three Applications folders are scanned.
+- OpenLaunchPad now appears in the grid and search results. Select its icon to close the launcher, including from inside a folder. The background agent stays hidden.
+
+### 繁體中文
+
+- 修正掃描隱藏檔案或連結時，可能漏掉下一個子資料夾內應用程式的問題。掃描範圍維持原本的三個應用程式目錄。
+- OpenLaunchPad 現在會出現在網格和搜尋結果中。在網格、搜尋結果或資料夾中點選它的圖示，即可收起啟動台。背景程式仍保持隱藏。
+
 ## 1.2.7 (build 10) — 2026-12-23
 
 ### Installation

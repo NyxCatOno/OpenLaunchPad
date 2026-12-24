@@ -63,7 +63,7 @@ public struct StandardApplicationDiscoverySource: AppDiscoverySource, Sendable {
     }
 
     public func discoverApplicationsWithCompleteness() throws -> AppDiscoveryOutcome {
-        let resourceKeys: [URLResourceKey] = [.isDirectoryKey, .isPackageKey]
+        let resourceKeys: [URLResourceKey] = [.isDirectoryKey, .isPackageKey, .isHiddenKey, .isSymbolicLinkKey]
         var applications: [ApplicationRecord] = []
         var completeness = LauncherCatalogCompleteness.complete
 
@@ -155,21 +155,27 @@ private struct FileManagerApplicationRootScanner: ApplicationRootScanning {
             return .partial([])
         }
 
+        let keys = Set(resourceKeys)
         var urls: [URL] = []
         for case let url as URL in enumerator {
-            let values = try? url.resourceValues(forKeys: [.isHiddenKey, .isSymbolicLinkKey])
+            let values = try? url.resourceValues(forKeys: keys)
             if values?.isHidden == true {
+                // Calling skipDescendants() on a file such as .DS_Store can
+                // skip the next visible folder. Packages are already skipped.
+                if values?.isDirectory == true, values?.isPackage != true, values?.isSymbolicLink != true {
+                    enumerator.skipDescendants()
+                }
                 // Safari can be a hidden link in /Applications to a visible
                 // system bundle. Keep that launchable entry, but do not expose
                 // ordinary hidden apps or traverse hidden directories.
+                guard values?.isSymbolicLink == true,
+                      url.pathExtension.localizedCaseInsensitiveCompare("app") == .orderedSame
+                else {
+                    continue
+                }
                 let target = url.resolvingSymlinksInPath()
                 let targetValues = try? target.resourceValues(forKeys: [.isDirectoryKey, .isHiddenKey])
-                guard values?.isSymbolicLink == true,
-                      url.pathExtension.localizedCaseInsensitiveCompare("app") == .orderedSame,
-                      targetValues?.isDirectory == true,
-                      targetValues?.isHidden == false
-                else {
-                    enumerator.skipDescendants()
+                guard targetValues?.isDirectory == true, targetValues?.isHidden == false else {
                     continue
                 }
             }

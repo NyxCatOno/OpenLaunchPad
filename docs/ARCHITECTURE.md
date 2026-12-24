@@ -216,6 +216,15 @@ physical-device testing.
 
 ## Catalog Changes
 
+`StandardApplicationDiscoverySource` skips package contents and hidden folders.
+It calls `skipDescendants()` only on directories it would otherwise traverse,
+since calling it on a hidden file can skip the next visible folder. Hidden
+application links to visible bundles, such as Safari, are still resolved.
+
+The grid and search include the installed OpenLaunchPad launcher and omit its
+background agent. Activating the launcher tile dismisses the current window
+directly to avoid a second toggle from the Dock launcher.
+
 `ApplicationDirectoryMonitor` watches the application folders and their subfolders
 with FSEvents, including folders that do not exist yet. `ApplicationDirectoryChange`
 ignores files that applications write inside their own bundles.

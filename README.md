@@ -4,7 +4,7 @@
 
 **A fast, native Launchpad-style app launcher for modern macOS.**
 
-Current release: **OpenLaunchPad 1.2.7 (build 10)**.
+Current release: **OpenLaunchPad 1.2.8 (build 11)**.
 
 OpenLaunchPad gives Apple silicon Macs a familiar full-screen app grid with instant search, folders, drag-and-drop organization, and smooth paging. It is open source, local-first, and built with Swift, AppKit, and Core Animation.
 
@@ -102,6 +102,8 @@ With the default Gatekeeper settings, you can leave **Privacy & Security** uncha
 ## First use
 
 OpenLaunchPad opens as a full-screen app grid. New apps installed into `/Applications`, `/System/Applications`, or `~/Applications`, or into their subfolders, are detected and added to the pane automatically. A deleted app leaves the grid at once. An app that an updater replaces returns to its place and folder.
+
+OpenLaunchPad appears in the grid and search results. Select its icon to close the launcher. The background agent stays hidden.
 
 Useful interactions:
 

@@ -60,12 +60,52 @@ final class CatalogRefreshCheck {
         try await verifyFolderWithMissingApplication()
         try await verifyIconUpdate()
         try await verifyMonitor()
+        await verifyLauncherEntry()
         check(!window.isVisible, "window is never shown")
         return failures
     }
 }
 
 extension CatalogRefreshCheck {
+    private struct LauncherSource: AppDiscoverySource {
+        let applications: [ApplicationRecord]
+
+        func discoverApplications() -> [ApplicationRecord] {
+            applications
+        }
+    }
+
+    private func verifyLauncherEntry() async {
+        func record(_ name: String) -> ApplicationRecord {
+            ApplicationRecord(
+                displayName: name, bundleIdentifier: "org.openlaunchpad.\(name)",
+                bundleURL: directory.appendingPathComponent("\(name).app")
+            )
+        }
+        let launcher = record("OpenLaunchPad")
+        let source = LauncherSource(applications: [launcher, record("OpenLaunchPadAgent")])
+        let catalog = LaunchpadRootView.makeCatalog(source: source)
+        let apps = await catalog.refresh()
+        check(apps == [launcher], "only the launcher appears in the catalog")
+        let document = LauncherDefaultLayoutBuilder.makeDocument(applications: apps)
+        for query in ["", "openlaunchpad"] {
+            let items = ResolvedLaunchpadItemFactory.makeItems(document: document, applications: apps, query: query)
+            check(items.map(\.id) == [.application(launcher.id)], "launcher appears once for query '\(query)'")
+        }
+
+        guard let window = window as? LaunchpadWindow else {
+            check(false, "expected the launcher window")
+            return
+        }
+        let previous = window.onDidHide
+        defer { window.onDidHide = previous }
+        var dismissals = 0
+        window.onDidHide = { dismissals += 1 }
+        // The fixture URL does not exist. Dismissal must not depend on opening it.
+        root.launch(launcher)
+        check(dismissals == 1, "activating the launcher dismisses the window once")
+    }
+
     private func verifyHiddenRefresh() async {
         await pause(1000)
         root.iconPrewarmTasks.cancelIdleFirstPage()
